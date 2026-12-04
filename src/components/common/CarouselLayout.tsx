@@ -1,5 +1,6 @@
 import React from "react";
 import styled from "styled-components";
+import breakpoints from "../../utils/breakpoints";
 import NudgeBottom from "./NudgeBottom";
 import ScrollIntoView from "./ScrollIntoView";
 import Carousel from "./Carousel";
@@ -20,6 +21,11 @@ const Counter = styled.div`
   align-self: flex-end;
   min-width: 45px;
   text-align: right;
+
+  @media (max-width: ${breakpoints.xs.max}px) {
+    font-size: 14px;
+    line-height: 24px;
+  }
 `;
 
 type CarouselLayoutProps = {

@@ -5,8 +5,8 @@ const Logo = () => (
     style={{ display: "block" }}
     x={0}
     y={0}
-    width={30}
-    height={20}
+    width={36}
+    height={25}
     viewBox="0 0 50 35"
   >
     <g>

@@ -88,7 +88,7 @@ const shuffleArray = (array: string[]) => {
 
 const Footer = styled.div`
   position: fixed;
-  bottom: 15px;
+  bottom: 24px;
   left: 0;
   right: 0;
   text-align: center;
@@ -112,7 +112,7 @@ const Trigger = styled.div<{ $isFlashing: boolean }>`
   color: ${props => (props.$isFlashing ? "#fff" : "#333")};
   font-weight: 900;
   text-transform: uppercase;
-  font-size: 16px;
+  font-size: 22px;
   letter-spacing: 0.5px;
   border-bottom: 8px solid ${props => (props.$isFlashing ? "#fff" : "#333")};
   display: inline-block;

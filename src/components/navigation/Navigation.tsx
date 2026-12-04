@@ -24,7 +24,7 @@ const Header = styled.div`
   width: 100%;
 
   @media (max-width: ${breakpoints.xs.max}px) {
-    height: 45px;
+    height: 56px;
   }
   @media (min-width: ${breakpoints.sm.min}px) {
     height: 70px;
@@ -69,13 +69,17 @@ const Position = styled.div`
 
 const Nav = styled.div`
   align-items: center;
+
+  @media (max-width: ${breakpoints.xs.max}px) {
+    margin-right: -8px;
+  }
   display: flex;
   justify-content: flex-end;
 `;
 
 const NavItem = styled.div<{ $hiddenOnMobile?: boolean }>`
   color: #333;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 19px;
   text-transform: uppercase;
@@ -99,6 +103,11 @@ const StyledNavLink = styled(NavLink)`
   display: block;
   line-height: 40px;
   padding: 1px 7px 0;
+
+  @media (max-width: ${breakpoints.xs.max}px) {
+    line-height: 48px;
+    padding: 1px 8px 0;
+  }
   vertical-align: center;
 
   &.active {

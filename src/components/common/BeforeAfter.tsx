@@ -3,6 +3,7 @@ import styled from "styled-components";
 import Animations from "../../utils/animations";
 import { cubicInOut } from "../../utils/easings";
 import { constrain } from "../../utils/math";
+import breakpoints from "../../utils/breakpoints";
 import NudgeBottom from "./NudgeBottom";
 import TouchHandler, { type DragEvent } from "./TouchHandler";
 
@@ -120,6 +121,11 @@ const SliderOption = styled.div.attrs<{ $opacity: number }>(props => ({
   flex-basis: 50%;
   text-align: center;
   z-index: 1;
+
+  @media (max-width: ${breakpoints.xs.max}px) {
+    font-size: 11px;
+    line-height: 32px;
+  }
 `;
 
 const Indicator = styled.div.attrs<{ $ratio: number }>(props => ({

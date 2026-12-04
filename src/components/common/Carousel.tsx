@@ -14,9 +14,11 @@ import TouchHandler, {
   type DragEvent,
   type DragReleaseEvent
 } from "./TouchHandler";
+import { MOBILE_GUTTER } from "./Container";
 import Icon from "./Icon";
 
-const MOBILE_PADDING = 15;
+// Matches the page gutter, so a pane bleeds to the screen edges on phones.
+const MOBILE_PADDING = MOBILE_GUTTER;
 const DRAG_CONSTANT = 0.2; // amount of slow down dragging past bounds
 // Fraction of the frame width you must drag past the last image before
 // releasing wraps back to the first. Also drives the return arrow's fade-in and
