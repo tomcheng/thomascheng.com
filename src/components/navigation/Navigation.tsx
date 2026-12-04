@@ -10,6 +10,7 @@ const LINKS: Link[] = [
   { title: "Games", path: "/games" },
   { title: "Apps", path: "/apps" },
   { title: "Design", path: "/design" },
+  { title: "Work", path: "/work" },
   { title: "Contact", path: "/contact", hiddenOnMobile: true }
 ];
 

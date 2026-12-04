@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router-dom";
 import Navigation from "./navigation/Navigation";
 import Home from "./route-handlers/Home";
 import AcademicWork from "./route-handlers/AcademicWork";
+import Work from "./route-handlers/Work";
 import Games from "./route-handlers/Games";
 import Apps from "./route-handlers/Apps";
 import Contact from "./route-handlers/Contact";
@@ -17,6 +18,7 @@ const routeElements: Record<RoutePath, ReactNode> = {
   "/games": <Games />,
   "/apps": <Apps />,
   "/design": <AcademicWork />,
+  "/work": <Work />,
   "/contact": <Contact />
 };
 
