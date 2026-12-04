@@ -36,7 +36,7 @@ const PROJECTS: Project[] = [
   {
     name: "Substack",
     description:
-      "Substack is a publishing platform for creators. Rebuilt its website editor with drag-and-drop, customizable content blocks and seven new themes.",
+      "Substack is a publishing platform for writers and creators. I rebuilt their website editor with more customization options, a cleaner interface and a theming system with seven new themes.",
     showBrowserChrome: true,
     comparisons: [
       {
