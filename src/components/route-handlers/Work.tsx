@@ -80,7 +80,7 @@ const PROJECTS: Project[] = [
   {
     name: "FreshBooks",
     description:
-      "FreshBooks is invoicing and accounting software for small businesses. Led design on major projects, including the dashboard redesign.",
+      "FreshBooks makes invoicing and accounting software for small businesses. Led the dashboard redesign, adding charts of recent income and blocks that can be collapsed and reordered.",
     comparisons: [
       {
         title: "Dashboard",
