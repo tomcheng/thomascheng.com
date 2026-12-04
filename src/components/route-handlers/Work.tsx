@@ -122,8 +122,14 @@ const linkCompanyName = ({ name, url, description }: Project) => {
   );
 };
 
+const ProjectTitle = styled(SectionTitle)`
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+`;
+
 const Year = styled.span`
-  margin-left: 8px;
+  margin-left: 16px;
   color: #999;
 `;
 
@@ -143,10 +149,10 @@ const Work = () => (
       <Fragment key={project.name}>
         {index > 0 && <ShortDivider />}
         <NudgeBottom>
-          <SectionTitle>
+          <ProjectTitle>
             {project.name}
             <Year>{project.year}</Year>
-          </SectionTitle>
+          </ProjectTitle>
         </NudgeBottom>
         <PushBottom>{linkCompanyName(project)}</PushBottom>
         {project.comparisons.map(comparison => (
