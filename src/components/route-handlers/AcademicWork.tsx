@@ -31,9 +31,11 @@ import img27 from "../../images/academic-work/pez-1.jpg";
 const AcademicWork = () => (
   <CarouselPage
     pieces={[
+      // Newest year first; within a year, in the order they were listed before.
       {
         type: "carousel",
         title: "Typography Booklet",
+        startYear: 2009,
         width: 704,
         height: 468,
         images: [img0, img1, img2, img3]
@@ -41,27 +43,47 @@ const AcademicWork = () => (
       {
         type: "carousel",
         title: "Futura Type Specimen",
+        startYear: 2009,
         width: 704,
         height: 468,
         images: [img4, img5, img6, img7]
       },
       {
         type: "carousel",
-        title: "Meat Typography",
-        width: 704,
-        height: 468,
-        images: [img8]
-      },
-      {
-        type: "carousel",
         title: "Influential Typographers Book Design",
+        startYear: 2009,
         width: 704,
         height: 468,
         images: [img9, img10]
       },
       {
         type: "carousel",
+        title: "Albrecht Durer Brochure",
+        startYear: 2009,
+        width: 704,
+        height: 468,
+        images: [img14, img15]
+      },
+      {
+        type: "carousel",
+        title: "Fun with Processing",
+        startYear: 2009,
+        width: 704,
+        height: 468,
+        images: [img21, img22, img23, img24, img25, img26]
+      },
+      {
+        type: "carousel",
+        title: "Meat Typography",
+        startYear: 2008,
+        width: 704,
+        height: 468,
+        images: [img8]
+      },
+      {
+        type: "carousel",
         title: "Fast Food Typography",
+        startYear: 2008,
         width: 704,
         height: 468,
         images: [img11]
@@ -69,44 +91,34 @@ const AcademicWork = () => (
       {
         type: "carousel",
         title: "Food Economy Magazine Layout",
+        startYear: 2008,
         width: 704,
         height: 426,
         images: [img12, img13]
       },
       {
         type: "carousel",
-        title: "Albrecht Durer Brochure",
-        width: 704,
-        height: 468,
-        images: [img14, img15]
-      },
-      {
-        type: "carousel",
         title: "Robot Games Flyer",
+        startYear: 2008,
         width: 704,
         height: 563,
         images: [img16]
       },
       {
         type: "carousel",
-        title: "Photocopied Faces",
-        width: 704,
-        height: 468,
-        images: [img17, img18, img19, img20]
-      },
-      {
-        type: "carousel",
-        title: "Fun with Processing",
-        width: 704,
-        height: 468,
-        images: [img21, img22, img23, img24, img25, img26]
-      },
-      {
-        type: "carousel",
         title: "Wall o' Pez",
+        startYear: 2008,
         width: 704,
         height: 468,
         images: [img27]
+      },
+      {
+        type: "carousel",
+        title: "Photocopied Faces",
+        startYear: 2007,
+        width: 704,
+        height: 468,
+        images: [img17, img18, img19, img20]
       }
     ]}
   />

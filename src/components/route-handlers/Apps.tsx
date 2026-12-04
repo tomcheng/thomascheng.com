@@ -8,6 +8,7 @@ const Apps = () => (
       {
         type: "link",
         title: "Letterfall",
+        startYear: 2026,
         url: "https://letterfall.app",
         width: 704,
         height: 468,
@@ -16,6 +17,7 @@ const Apps = () => (
       {
         type: "link",
         title: "Insult Institute",
+        startYear: 2017,
         url: "https://insultinstitute.org",
         urlNote: "NSFW",
         width: 704,

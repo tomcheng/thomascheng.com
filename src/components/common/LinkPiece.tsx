@@ -3,6 +3,7 @@ import styled from "styled-components";
 import breakpoints from "../../utils/breakpoints";
 import NudgeBottom from "./NudgeBottom";
 import ScrollIntoView from "./ScrollIntoView";
+import Years from "./Years";
 
 const displayUrl = (url: string) => url.replace(/^https?:\/\//, "");
 
@@ -20,6 +21,7 @@ type LinkPieceProps = {
   image: string;
   isActive: boolean;
   title: string;
+  startYear?: number;
   url: string;
   urlNote?: string;
   width: number;
@@ -49,7 +51,8 @@ class LinkPiece extends Component<LinkPieceProps, LinkPieceState> {
   };
 
   render() {
-    const { title, width, height, image, url, urlNote, isActive } = this.props;
+    const { title, startYear, width, height, image, url, urlNote, isActive } =
+      this.props;
     const { containerWidth } = this.state;
     const imageWidth = containerWidth;
     const imageHeight = Math.round((height / width) * containerWidth);
@@ -62,7 +65,10 @@ class LinkPiece extends Component<LinkPieceProps, LinkPieceState> {
         >
           <NudgeBottom>
             <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <h4>{title}</h4>
+              <h4>
+                {title}
+                {startYear !== undefined && <Years start={startYear} />}
+              </h4>
               <span>
                 <a href={url} target="_blank" rel="noopener noreferrer">
                   {displayUrl(url)}

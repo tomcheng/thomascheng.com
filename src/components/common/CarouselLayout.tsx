@@ -4,6 +4,7 @@ import breakpoints from "../../utils/breakpoints";
 import NudgeBottom from "./NudgeBottom";
 import ScrollIntoView from "./ScrollIntoView";
 import Carousel from "./Carousel";
+import Years from "./Years";
 
 const HeaderWithTitleOnly = styled(NudgeBottom)`
   display: flex;
@@ -36,6 +37,8 @@ type CarouselLayoutProps = {
   width: number;
   description?: string;
   title?: string;
+  startYear?: number;
+  endYear?: number;
 };
 
 type CarouselLayoutState = {
@@ -67,20 +70,27 @@ class CarouselLayout extends React.Component<
   };
 
   render() {
-    const { description, title, isActive, ...other } = this.props;
+    const { description, title, startYear, endYear, isActive, ...other } =
+      this.props;
+    const heading = (
+      <h4>
+        {title}
+        {startYear !== undefined && <Years start={startYear} end={endYear} />}
+      </h4>
+    );
 
     return (
       <ScrollIntoView isActive={isActive}>
         <div style={{ touchAction: "pan-y" }}>
           {description ? (
             <NudgeBottom>
-              <h4>{title}</h4>
+              {heading}
               <NudgeBottom>{description}</NudgeBottom>
               <NudgeBottom>{this.renderCounter()}</NudgeBottom>
             </NudgeBottom>
           ) : (
             <HeaderWithTitleOnly>
-              <h4>{title}</h4>
+              {heading}
               {this.renderCounter()}
             </HeaderWithTitleOnly>
           )}

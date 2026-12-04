@@ -11,9 +11,11 @@ import img6 from "../../images/miscellaneous/roshamboai.png";
 const Games = () => (
   <CarouselPage
     pieces={[
+      // Newest year first; within a year, in the order they were listed before.
       {
         type: "link",
         title: "Card Games",
+        startYear: 2022,
         url: "https://cardgames.life",
         width: 704,
         height: 468,
@@ -21,15 +23,8 @@ const Games = () => (
       },
       {
         type: "link",
-        title: "Socks",
-        url: "https://gameswithstrangers.com",
-        width: 704,
-        height: 468,
-        image: img0
-      },
-      {
-        type: "link",
         title: "Dumpling Run",
+        startYear: 2018,
         url: "https://dumplingrun.com",
         width: 704,
         height: 468,
@@ -37,7 +32,17 @@ const Games = () => (
       },
       {
         type: "link",
+        title: "Socks",
+        startYear: 2017,
+        url: "https://gameswithstrangers.com",
+        width: 704,
+        height: 468,
+        image: img0
+      },
+      {
+        type: "link",
         title: "Zen Hues",
+        startYear: 2017,
         url: "https://zenhues.com",
         width: 704,
         height: 468,
@@ -46,6 +51,7 @@ const Games = () => (
       {
         type: "link",
         title: "Bunch of Quotes",
+        startYear: 2017,
         url: "https://bunchofquotes.com",
         width: 704,
         height: 468,
@@ -54,6 +60,7 @@ const Games = () => (
       {
         type: "link",
         title: "Blockturnal",
+        startYear: 2017,
         url: "https://blockturnal.com",
         width: 704,
         height: 468,
@@ -62,6 +69,7 @@ const Games = () => (
       {
         type: "link",
         title: "Voronoia",
+        startYear: 2017,
         url: "https://voronoia.com",
         width: 704,
         height: 468,
@@ -70,6 +78,7 @@ const Games = () => (
       {
         type: "link",
         title: "Roshambo AI",
+        startYear: 2017,
         url: "https://roshamboai.com",
         width: 704,
         height: 468,
