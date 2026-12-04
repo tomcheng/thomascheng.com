@@ -10,8 +10,6 @@ import TouchHandler, {
   type DragReleaseEvent
 } from "./TouchHandler";
 
-const SLIDER_WIDTH = 130;
-
 // How far a finger must travel before a drag is read as horizontal or
 // vertical. Deciding on the first touchmove, as before, let a few pixels of
 // diagonal wobble lock a swipe into a page scroll.
@@ -32,8 +30,6 @@ type BeforeAfterProps = {
   before: BeforeAfterImage;
   after: BeforeAfterImage;
   title: string;
-  // Draws a strip of browser window chrome above the screenshots.
-  showBrowserChrome?: boolean;
 };
 
 type BeforeAfterState = {
@@ -52,39 +48,14 @@ const Header = styled(NudgeBottom)`
   align-items: flex-end;
 `;
 
-const SliderContainer = styled.div`
-  display: flex;
-  justify-content: flex-end;
-  flex-shrink: 0;
-`;
-
-const BrowserChrome = styled.div`
-  border-radius: 3px 3px 0 0;
-  background-clip: padding-box;
-  height: 20px;
-  background-color: #d2d2d2;
-  position: relative;
-
-  &:before {
-    content: "•••";
-    color: #fff;
-    position: absolute;
-    letter-spacing: 5px;
-    font-size: 18px;
-    line-height: 20px;
-    top: 1px;
-    left: 10px;
-  }
-`;
-
-const Frame = styled.div<{ $height: number; $hasChrome: boolean }>`
+// Rounded like the images on the other pages, without a border.
+const Frame = styled.div<{ $height: number }>`
   overflow: hidden;
   background-color: #fff;
   position: relative;
   cursor: pointer;
   user-select: none;
-  border: 1px solid #d2d2d2;
-  border-radius: ${props => (props.$hasChrome ? "0 0 3px 3px" : "3px")};
+  border-radius: 3px;
   background-clip: padding-box;
   height: ${props => props.$height}px;
 `;
@@ -112,58 +83,38 @@ const Image = styled.img<{ $maxWidth: number }>`
   pointer-events: none;
 `;
 
-const Slider = styled.div`
-  position: relative;
-  width: ${SLIDER_WIDTH}px;
-  border-radius: 3px;
-  background: linear-gradient(#e8e8e8, #eaeaea);
-  border: 1px solid #e0e0e0;
-  display: flex;
-`;
-
-const SliderOption = styled.div.attrs<{ $opacity: number }>(props => ({
-  style: { opacity: props.$opacity }
-}))`
+// "before / after", in the italic grey of the carousels' "1 of 4" counter.
+const Switch = styled.div`
   user-select: none;
-  cursor: pointer;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 9px;
-  letter-spacing: 1px;
-  line-height: 24px;
-  text-transform: uppercase;
-  flex-basis: 50%;
-  text-align: center;
-  z-index: 1;
+  white-space: nowrap;
+  font-style: italic;
+  font-size: 12px;
+  line-height: 19px;
+  color: #ccc;
 
   @media (max-width: ${breakpoints.xs.max}px) {
-    font-size: 11px;
-    line-height: 32px;
+    font-size: 14px;
+    line-height: 24px;
   }
 `;
 
-const Indicator = styled.div.attrs<{ $ratio: number }>(props => ({
-  style: {
-    transform: `translate3d(${props.$ratio * (SLIDER_WIDTH * 0.5 + 1)}px, 0, 0)`
-  }
-}))`
-  bottom: 0;
-  left: 0;
-  position: absolute;
-  top: 0;
-  width: calc(50% - 2px);
-  border-radius: 3px;
-  background-clip: padding-box;
-  background-color: #fff;
-  border: 1px solid #e0e0e0;
+// Darkens from #ccc to #777 as `$on` goes from 0 to 1, so the words cross-fade
+// during a drag.
+const SwitchOption = styled.button.attrs<{ $on: number }>(props => {
+  const shade = Math.round(204 - 85 * props.$on);
+  return {
+    type: "button",
+    style: { color: `rgb(${shade}, ${shade}, ${shade})` }
+  };
+})<{ $on: number }>`
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
 `;
-
-const BeforeAfterSlider = ({ ratio }: { ratio: number }) => (
-  <Slider>
-    <Indicator $ratio={ratio} />
-    <SliderOption $opacity={0.2 + 0.8 * (1 - ratio)}>Before</SliderOption>
-    <SliderOption $opacity={0.2 + 0.8 * ratio}>After</SliderOption>
-  </Slider>
-);
 
 // Scales an image's height to the frame width, without enlarging it.
 const fittedHeight = (image: BeforeAfterImage, frameWidth: number) =>
@@ -219,9 +170,9 @@ class BeforeAfter extends React.Component<BeforeAfterProps, BeforeAfterState> {
     this.animateTo(this.state.ratio < 0.5 ? 1 : 0);
   };
 
-  // Dragging across the screenshot or the slider scrubs between the two
-  // images; `distance` is how far a drag must travel to go from one to the
-  // other. Vertical drags are left alone so the page still scrolls.
+  // Dragging across the screenshot scrubs between the two images; `distance`
+  // is how far a drag must travel to go from one to the other. Vertical drags
+  // are left alone so the page still scrolls.
   handleDrag =
     (distance: () => number) =>
     ({ deltaX, deltaY, direction, preventDefault }: DragEvent) => {
@@ -248,8 +199,6 @@ class BeforeAfter extends React.Component<BeforeAfterProps, BeforeAfterState> {
 
   handleDragFrame = this.handleDrag(() => this.state.width * 0.7 + 1);
 
-  handleDragSlider = this.handleDrag(() => SLIDER_WIDTH * 0.5);
-
   // Settles a horizontal drag on the image it was heading towards: a quick
   // flick or a short drag is enough, and only a drag that barely moved goes
   // back to where it started.
@@ -268,7 +217,7 @@ class BeforeAfter extends React.Component<BeforeAfterProps, BeforeAfterState> {
   };
 
   render() {
-    const { before, after, title, showBrowserChrome = false } = this.props;
+    const { before, after, title } = this.props;
     const { width, ratio } = this.state;
     const height = Math.ceil(
       Math.max(fittedHeight(before, width), fittedHeight(after, width))
@@ -278,28 +227,26 @@ class BeforeAfter extends React.Component<BeforeAfterProps, BeforeAfterState> {
       <div style={{ touchAction: "pan-y" }}>
         <Header>
           <h4>{title}</h4>
-          <SliderContainer>
-            <TouchHandler
-              onDrag={this.handleDragSlider}
-              onDragRelease={this.handleDragRelease}
-              onTap={this.handleTap}
-            >
-              <BeforeAfterSlider ratio={ratio} />
-            </TouchHandler>
-          </SliderContainer>
+          <Switch>
+            <SwitchOption $on={1 - ratio} onClick={() => this.animateTo(0)}>
+              before
+            </SwitchOption>
+            {" / "}
+            <SwitchOption $on={ratio} onClick={() => this.animateTo(1)}>
+              after
+            </SwitchOption>
+          </Switch>
         </Header>
         <TouchHandler
           onDrag={this.handleDragFrame}
           onDragRelease={this.handleDragRelease}
           onTap={this.handleTap}
         >
-          {showBrowserChrome && <BrowserChrome />}
           <Frame
             ref={el => {
               this.frame = el;
             }}
             $height={height}
-            $hasChrome={showBrowserChrome}
           >
             <Image
               alt={`${title}, before`}

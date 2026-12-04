@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import styled from "styled-components";
+import breakpoints from "../../utils/breakpoints";
 import BeforeAfter, { type BeforeAfterImage } from "../common/BeforeAfter";
 import NudgeBottom from "../common/NudgeBottom";
 import PageFooter from "../common/PageFooter";
@@ -35,8 +36,6 @@ type Project = {
   // The first mention of the company name in the description links to url.
   description: string;
   comparisons: Comparison[];
-  // Screenshots of a web app, framed with a strip of browser chrome.
-  showBrowserChrome?: boolean;
 };
 
 const PROJECTS: Project[] = [
@@ -47,7 +46,6 @@ const PROJECTS: Project[] = [
     url: "https://substack.com",
     description:
       "Substack is a publishing platform for writers and creators. I rebuilt their website editor with more customization options, a cleaner interface and a theming system with seven new themes.",
-    showBrowserChrome: true,
     comparisons: [
       {
         title: "Website Editor",
@@ -63,7 +61,6 @@ const PROJECTS: Project[] = [
     url: "https://loopio.com",
     description:
       "Loopio makes software that helps teams answer RFPs. I co-designed their new project workspace and built it in React, adding an outline for navigating long RFPs and a clearer layout for each question.",
-    showBrowserChrome: true,
     comparisons: [
       {
         title: "Project Workspace",
@@ -79,7 +76,6 @@ const PROJECTS: Project[] = [
     url: "https://nulogy.com",
     description:
       "Nulogy makes software for contract packagers and manufacturers. I redesigned QCloud, their quality control app, to make everyday tasks simpler and less error-prone, and helped build its new React front end.",
-    showBrowserChrome: true,
     comparisons: [
       {
         title: "Forms",
@@ -130,12 +126,31 @@ const linkCompanyName = ({ name, url, description }: Project) => {
 };
 
 const ShortDivider = styled.div`
-  margin: 25px 25% 20px;
-  border-bottom: 1px solid #ddd;
+  margin: 40px 25% 36px;
+  border-bottom: 2px solid #ddd;
 
   @media (min-width: 992px) {
-    margin-top: 35px;
-    margin-bottom: 30px;
+    margin-top: 56px;
+    margin-bottom: 48px;
+  }
+`;
+
+// A little tighter than PushBottom, so the description reads with the
+// screenshots under it.
+const Description = styled.div`
+  margin-bottom: 16px;
+`;
+
+// Tighter than PushBottom: sets of one company read as a group.
+const Comparison = styled.div`
+  & + & {
+    margin-top: 20px;
+  }
+
+  @media (max-width: ${breakpoints.xs.max}px) {
+    & + & {
+      margin-top: 24px;
+    }
   }
 `;
 
@@ -153,17 +168,18 @@ const Work = () => (
             />
           </SectionTitle>
         </NudgeBottom>
-        <PushBottom>{linkCompanyName(project)}</PushBottom>
-        {project.comparisons.map(comparison => (
-          <PushBottom key={comparison.title}>
-            <BeforeAfter
-              title={comparison.title}
-              before={comparison.before}
-              after={comparison.after}
-              showBrowserChrome={project.showBrowserChrome}
-            />
-          </PushBottom>
-        ))}
+        <Description>{linkCompanyName(project)}</Description>
+        <PushBottom>
+          {project.comparisons.map(comparison => (
+            <Comparison key={comparison.title}>
+              <BeforeAfter
+                title={comparison.title}
+                before={comparison.before}
+                after={comparison.after}
+              />
+            </Comparison>
+          ))}
+        </PushBottom>
       </Fragment>
     ))}
     <PageFooter />
