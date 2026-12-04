@@ -60,9 +60,9 @@ const PROJECTS: Project[] = [
     ]
   },
   {
-    name: "QCloud",
+    name: "Nulogy",
     description:
-      "QCloud is a quality control app for packagers and manufacturers. Redesigned it to make everyday tasks simpler and less error-prone, and helped build its React front end.",
+      "Nulogy makes software for contract packagers and manufacturers. Redesigned QCloud, its quality control app, to make everyday tasks simpler and less error-prone, and helped build its React front end.",
     showBrowserChrome: true,
     comparisons: [
       {
