@@ -14,10 +14,10 @@
  */
 export const ROUTES = [
   "/",
+  "/work",
   "/games",
   "/apps",
   "/design",
-  "/work",
   "/contact"
 ] as const;
 

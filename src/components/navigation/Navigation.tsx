@@ -7,10 +7,10 @@ import breakpoints from "../../utils/breakpoints";
 type Link = { title: string; path: string; hiddenOnMobile?: boolean };
 
 const LINKS: Link[] = [
+  { title: "Work", path: "/work" },
   { title: "Games", path: "/games" },
   { title: "Apps", path: "/apps" },
   { title: "Design", path: "/design" },
-  { title: "Work", path: "/work" },
   { title: "Contact", path: "/contact", hiddenOnMobile: true }
 ];
 
