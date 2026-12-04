@@ -7,18 +7,16 @@ import PushBottom from "../common/PushBottom";
 import SectionTitle from "../common/SectionTitle";
 import substackEditorBefore from "../../images/substack/website-editor-before.png";
 import substackEditorAfter from "../../images/substack/website-editor-after.png";
+import loopioWorkspaceBefore from "../../images/loopio/workspace-before.png";
+import loopioWorkspaceAfter from "../../images/loopio/workspace-after.png";
 import qcloudFormsBefore from "../../images/qcloud/forms-before.png";
 import qcloudFormsAfter from "../../images/qcloud/forms-after.png";
 import qcloudFormCreationBefore from "../../images/qcloud/form-creation-before.png";
 import qcloudFormCreationAfter from "../../images/qcloud/form-creation-after.png";
-import qcloudSheetFillingBefore from "../../images/qcloud/sheet-filling-before.png";
-import qcloudSheetFillingAfter from "../../images/qcloud/sheet-filling-after.png";
 import freshbooksDashboardBefore from "../../images/freshbooks/dashboard-before.png";
 import freshbooksDashboardAfter from "../../images/freshbooks/dashboard-after.png";
 import freshbooksReportsBefore from "../../images/freshbooks/reports-before.png";
 import freshbooksReportsAfter from "../../images/freshbooks/reports-after.png";
-import freshbooksClientBefore from "../../images/freshbooks/client-before.png";
-import freshbooksClientAfter from "../../images/freshbooks/client-after.png";
 
 type Comparison = {
   title: string;
@@ -49,6 +47,19 @@ const PROJECTS: Project[] = [
     ]
   },
   {
+    name: "Loopio",
+    description:
+      "Loopio provides software for answering RFPs. Co-designed and built its new project workspace in React, with an outline for navigating long RFPs and a cleaner layout for each question.",
+    showBrowserChrome: true,
+    comparisons: [
+      {
+        title: "Project Workspace",
+        before: { url: loopioWorkspaceBefore, width: 1024, height: 768 },
+        after: { url: loopioWorkspaceAfter, width: 1024, height: 768 }
+      }
+    ]
+  },
+  {
     name: "QCloud",
     description:
       "QCloud is a quality control app for packagers and manufacturers. Redesigned it to make everyday tasks simpler and less error-prone, and helped build its React front end.",
@@ -63,11 +74,6 @@ const PROJECTS: Project[] = [
         title: "Form Creation",
         before: { url: qcloudFormCreationBefore, width: 1024, height: 768 },
         after: { url: qcloudFormCreationAfter, width: 1024, height: 768 }
-      },
-      {
-        title: "Sheet Filling",
-        before: { url: qcloudSheetFillingBefore, width: 768, height: 640 },
-        after: { url: qcloudSheetFillingAfter, width: 768, height: 640 }
       }
     ]
   },
@@ -85,11 +91,6 @@ const PROJECTS: Project[] = [
         title: "Reports",
         before: { url: freshbooksReportsBefore, width: 1077, height: 344 },
         after: { url: freshbooksReportsAfter, width: 840, height: 710 }
-      },
-      {
-        title: "Client Page",
-        before: { url: freshbooksClientBefore, width: 840, height: 714 },
-        after: { url: freshbooksClientAfter, width: 840, height: 710 }
       }
     ]
   }
