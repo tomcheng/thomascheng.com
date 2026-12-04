@@ -5,9 +5,22 @@ import { cubicInOut } from "../../utils/easings";
 import { constrain } from "../../utils/math";
 import breakpoints from "../../utils/breakpoints";
 import NudgeBottom from "./NudgeBottom";
-import TouchHandler, { type DragEvent } from "./TouchHandler";
+import TouchHandler, {
+  type DragEvent,
+  type DragReleaseEvent
+} from "./TouchHandler";
 
 const SLIDER_WIDTH = 130;
+
+// How far a finger must travel before a drag is read as horizontal or
+// vertical. Deciding on the first touchmove, as before, let a few pixels of
+// diagonal wobble lock a swipe into a page scroll.
+const AXIS_LOCK_DISTANCE = 6;
+
+// A release past either of these switches to the image in the swipe's
+// direction, instead of snapping back to the nearer one.
+const SWITCH_DISTANCE = 0.08; // fraction of a full switch
+const SWITCH_VELOCITY = 0.2; // px per ms
 
 export type BeforeAfterImage = {
   url: string;
@@ -211,8 +224,10 @@ class BeforeAfter extends React.Component<BeforeAfterProps, BeforeAfterState> {
   // other. Vertical drags are left alone so the page still scrolls.
   handleDrag =
     (distance: () => number) =>
-    ({ deltaX, direction, preventDefault }: DragEvent) => {
+    ({ deltaX, deltaY, direction, preventDefault }: DragEvent) => {
       if (!this.state.isDragging) {
+        if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < AXIS_LOCK_DISTANCE)
+          return;
         Animations.stop(this.animationName);
         this.setState({
           isDragging: true,
@@ -235,9 +250,21 @@ class BeforeAfter extends React.Component<BeforeAfterProps, BeforeAfterState> {
 
   handleDragSlider = this.handleDrag(() => SLIDER_WIDTH * 0.5);
 
-  handleDragRelease = () => {
+  // Settles a horizontal drag on the image it was heading towards: a quick
+  // flick or a short drag is enough, and only a drag that barely moved goes
+  // back to where it started.
+  handleDragRelease = ({ velocityX }: DragReleaseEvent) => {
+    const { isDragging, isDraggingHorizontally, ratio, ratioAtDragStart } =
+      this.state;
     this.setState({ isDragging: false, isDraggingHorizontally: false });
-    this.animateTo(this.state.ratio < 0.5 ? 0 : 1);
+    if (!isDragging || !isDraggingHorizontally) return;
+
+    const moved = ratio - ratioAtDragStart;
+    let target = ratioAtDragStart < 0.5 ? 0 : 1;
+    if (Number.isFinite(velocityX) && Math.abs(velocityX) >= SWITCH_VELOCITY)
+      target = velocityX > 0 ? 1 : 0;
+    else if (Math.abs(moved) >= SWITCH_DISTANCE) target = moved > 0 ? 1 : 0;
+    this.animateTo(target);
   };
 
   render() {

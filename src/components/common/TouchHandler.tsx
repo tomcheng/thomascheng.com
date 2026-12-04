@@ -112,7 +112,8 @@ class TouchHandler extends Component<TouchHandlerProps, TouchHandlerState> {
     });
 
     if (!hasDragged) {
-      if (Math.abs(deltaX) >= 2 || Math.abs(deltaY) >= 2) {
+      // A few pixels of finger wobble during a tap is still a tap.
+      if (Math.abs(deltaX) >= 6 || Math.abs(deltaY) >= 6) {
         this.setState({ hasDragged: true });
       }
     }
