@@ -3,6 +3,7 @@ import styled from "styled-components";
 import breakpoints from "../../utils/breakpoints";
 import NudgeBottom from "./NudgeBottom";
 import ScrollIntoView from "./ScrollIntoView";
+import TextLink from "./TextLink";
 import Years from "./Years";
 
 const displayUrl = (url: string) => url.replace(/^https?:\/\//, "");
@@ -70,9 +71,9 @@ class LinkPiece extends Component<LinkPieceProps, LinkPieceState> {
                 {startYear !== undefined && <Years start={startYear} />}
               </h4>
               <span>
-                <a href={url} target="_blank" rel="noopener noreferrer">
+                <TextLink href={url} target="_blank" rel="noopener noreferrer">
                   {displayUrl(url)}
-                </a>
+                </TextLink>
                 {urlNote && ` (${urlNote})`}
               </span>
             </div>

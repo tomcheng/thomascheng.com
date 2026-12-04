@@ -5,6 +5,7 @@ import NudgeBottom from "../common/NudgeBottom";
 import PageFooter from "../common/PageFooter";
 import PushBottom from "../common/PushBottom";
 import SectionTitle from "../common/SectionTitle";
+import TextLink from "../common/TextLink";
 import Years from "../common/Years";
 import substackEditorBefore from "../../images/substack/website-editor-before.png";
 import substackEditorAfter from "../../images/substack/website-editor-after.png";
@@ -120,9 +121,9 @@ const linkCompanyName = ({ name, url, description }: Project) => {
   return (
     <>
       {description.slice(0, index)}
-      <a href={url} target="_blank" rel="noopener noreferrer">
+      <TextLink href={url} target="_blank" rel="noopener noreferrer">
         {name}
-      </a>
+      </TextLink>
       {description.slice(index + name.length)}
     </>
   );
