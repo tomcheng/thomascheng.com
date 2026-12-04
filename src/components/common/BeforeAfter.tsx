@@ -87,7 +87,11 @@ const AfterInner = styled.div<{ $width: number }>`
   width: ${props => props.$width}px;
 `;
 
-const Image = styled.img<{ $maxWidth: number }>`
+// Loaded only as the set nears the viewport; the frame's height comes from the
+// image sizes given in props, so nothing shifts when they arrive.
+const Image = styled.img.attrs({ loading: "lazy", decoding: "async" })<{
+  $maxWidth: number;
+}>`
   display: block;
   width: 100%;
   margin: 0 auto;
