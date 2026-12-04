@@ -20,6 +20,18 @@ const AXIS_LOCK_DISTANCE = 6;
 const SWITCH_DISTANCE = 0.08; // fraction of a full switch
 const SWITCH_VELOCITY = 0.2; // px per ms
 
+const ANIMATION_DURATION = 250; // ms
+
+// The steepest start easeFrom allows without overshooting the end.
+const MAX_START_SLOPE = 3;
+
+// An easing that starts with slope `slope` (in the same units as its output
+// and time, both 0 to 1) and comes to rest at 1: a cubic Hermite curve.
+const easeFrom = (slope: number) => {
+  const m = constrain(slope, 0, MAX_START_SLOPE);
+  return (t: number) => m * t * (1 - t) * (1 - t) + t * t * (3 - 2 * t);
+};
+
 export type BeforeAfterImage = {
   url: string;
   width: number;
@@ -153,13 +165,26 @@ class BeforeAfter extends React.Component<BeforeAfterProps, BeforeAfterState> {
     if (this.frame) this.setState({ width: this.frame.offsetWidth });
   };
 
-  animateTo = (end: number) => {
+  // Animates to `end`. After a drag, `velocity` (ratio per ms) is how fast
+  // the finger was moving: the animation starts at that speed and eases to a
+  // stop, so letting go doesn't stall and restart the motion.
+  animateTo = (end: number, velocity = 0) => {
+    const start = this.state.ratio;
+    const span = end - start;
+    let duration = ANIMATION_DURATION;
+    let easing = cubicInOut;
+    if (velocity !== 0 && span !== 0) {
+      const speed = Math.max(0, velocity / span); // of the span, per ms
+      // A fast flick near the end finishes sooner rather than slowing down.
+      duration = constrain(MAX_START_SLOPE / speed, 80, ANIMATION_DURATION);
+      easing = easeFrom(speed * duration);
+    }
     Animations.animate({
       name: this.animationName,
-      start: this.state.ratio,
+      start,
       end,
-      duration: 250,
-      easing: cubicInOut,
+      duration,
+      easing,
       onUpdate: ratio => {
         this.setState({ ratio });
       }
@@ -170,34 +195,32 @@ class BeforeAfter extends React.Component<BeforeAfterProps, BeforeAfterState> {
     this.animateTo(this.state.ratio < 0.5 ? 1 : 0);
   };
 
-  // Dragging across the screenshot scrubs between the two images; `distance`
-  // is how far a drag must travel to go from one to the other. Vertical drags
-  // are left alone so the page still scrolls.
-  handleDrag =
-    (distance: () => number) =>
-    ({ deltaX, deltaY, direction, preventDefault }: DragEvent) => {
-      if (!this.state.isDragging) {
-        if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < AXIS_LOCK_DISTANCE)
-          return;
-        Animations.stop(this.animationName);
-        this.setState({
-          isDragging: true,
-          ratioAtDragStart: this.state.ratio,
-          isDraggingHorizontally: direction === "left" || direction === "right"
-        });
-      } else if (this.state.isDraggingHorizontally) {
-        preventDefault();
-        this.setState({
-          ratio: constrain(
-            this.state.ratioAtDragStart + deltaX / distance(),
-            0,
-            1
-          )
-        });
-      }
-    };
+  // How far a drag must travel to go from one image to the other.
+  dragDistance = () => this.state.width * 0.7 + 1;
 
-  handleDragFrame = this.handleDrag(() => this.state.width * 0.7 + 1);
+  // Dragging across the screenshot scrubs between the two images. Vertical
+  // drags are left alone so the page still scrolls.
+  handleDrag = ({ deltaX, deltaY, direction, preventDefault }: DragEvent) => {
+    if (!this.state.isDragging) {
+      if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < AXIS_LOCK_DISTANCE)
+        return;
+      Animations.stop(this.animationName);
+      this.setState({
+        isDragging: true,
+        ratioAtDragStart: this.state.ratio,
+        isDraggingHorizontally: direction === "left" || direction === "right"
+      });
+    } else if (this.state.isDraggingHorizontally) {
+      preventDefault();
+      this.setState({
+        ratio: constrain(
+          this.state.ratioAtDragStart + deltaX / this.dragDistance(),
+          0,
+          1
+        )
+      });
+    }
+  };
 
   // Settles a horizontal drag on the image it was heading towards: a quick
   // flick or a short drag is enough, and only a drag that barely moved goes
@@ -213,7 +236,7 @@ class BeforeAfter extends React.Component<BeforeAfterProps, BeforeAfterState> {
     if (Number.isFinite(velocityX) && Math.abs(velocityX) >= SWITCH_VELOCITY)
       target = velocityX > 0 ? 1 : 0;
     else if (Math.abs(moved) >= SWITCH_DISTANCE) target = moved > 0 ? 1 : 0;
-    this.animateTo(target);
+    this.animateTo(target, velocityX / this.dragDistance());
   };
 
   render() {
@@ -240,7 +263,7 @@ class BeforeAfter extends React.Component<BeforeAfterProps, BeforeAfterState> {
           </Switch>
         </Header>
         <TouchHandler
-          onDrag={this.handleDragFrame}
+          onDrag={this.handleDrag}
           onDragRelease={this.handleDragRelease}
           onTap={this.handleTap}
         >

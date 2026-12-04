@@ -27,6 +27,10 @@ type TouchHandlerProps = {
 };
 
 type TouchPoint = { x: number; y: number; time: number };
+
+// Speed is measured over this many ms of movement: one touchmove to the next
+// is too noisy, reading near zero or spiking depending on event timing.
+const VELOCITY_WINDOW = 100;
 type LastPoint = TouchPoint & { velocityX: number; velocityY: number };
 
 type TouchHandlerState = {
@@ -60,7 +64,28 @@ class TouchHandler extends Component<TouchHandlerProps, TouchHandlerState> {
   // or a tap; cleared when the last finger lifts.
   isMultiTouch = false;
 
-  getCurrentTime = () => new Date().getTime();
+  // Recent finger positions, newest last, for measuring speed.
+  samples: TouchPoint[] = [];
+
+  getCurrentTime = () => performance.now();
+
+  // The finger's speed in px per ms over the last VELOCITY_WINDOW ms, up to
+  // `now`; it falls to zero if the finger has been held still.
+  getVelocity = (now: number) => {
+    const { samples } = this;
+    const newest = samples[samples.length - 1];
+    if (!newest) return { velocityX: 0, velocityY: 0 };
+    let i = samples.findIndex(p => p.time >= now - VELOCITY_WINDOW);
+    if (i === -1) return { velocityX: 0, velocityY: 0 };
+    if (i === samples.length - 1 && i > 0) i -= 1;
+    const oldest = samples[i];
+    const elapsed = Math.max(now, newest.time) - oldest.time;
+    if (elapsed <= 0) return { velocityX: 0, velocityY: 0 };
+    return {
+      velocityX: (newest.x - oldest.x) / elapsed,
+      velocityY: (newest.y - oldest.y) / elapsed
+    };
+  };
 
   handleTouchStart = (evt: React.TouchEvent<HTMLDivElement>) => {
     if (evt.touches.length > 1) {
@@ -73,6 +98,7 @@ class TouchHandler extends Component<TouchHandlerProps, TouchHandlerState> {
 
     if (this.props.stopPropagation) evt.stopPropagation();
 
+    this.samples = [{ x, y, time }];
     this.setState({
       start: { x, y, time },
       last: { x, y, time, velocityX: 0, velocityY: 0 },
@@ -101,8 +127,14 @@ class TouchHandler extends Component<TouchHandlerProps, TouchHandlerState> {
 
     const deltaX = x - start.x;
     const deltaY = y - start.y;
-    const velocityX = (x - last.x) / (time - last.time);
-    const velocityY = (y - last.y) / (time - last.time);
+    this.samples.push({ x, y, time });
+    // Keeps one sample older than the window, to measure from.
+    while (
+      this.samples.length > 2 &&
+      this.samples[1].time < time - VELOCITY_WINDOW
+    )
+      this.samples.shift();
+    const { velocityX, velocityY } = this.getVelocity(time);
 
     let direction: DragEvent["direction"];
 
@@ -151,7 +183,7 @@ class TouchHandler extends Component<TouchHandlerProps, TouchHandlerState> {
     }
     if (!last || !start) return;
 
-    const { velocityX, velocityY } = last;
+    const { velocityX, velocityY } = this.getVelocity(this.getCurrentTime());
     const deltaX = last.x - start.x;
     const deltaY = last.y - start.y;
 
