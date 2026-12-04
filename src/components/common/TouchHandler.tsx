@@ -56,9 +56,17 @@ class TouchHandler extends Component<TouchHandlerProps, TouchHandlerState> {
 
   cancelIsTouched: ReturnType<typeof setTimeout> | undefined;
 
+  // Set once a second finger lands, so a pinch-zoom is never read as a drag
+  // or a tap; cleared when the last finger lifts.
+  isMultiTouch = false;
+
   getCurrentTime = () => new Date().getTime();
 
   handleTouchStart = (evt: React.TouchEvent<HTMLDivElement>) => {
+    if (evt.touches.length > 1) {
+      this.isMultiTouch = true;
+      return;
+    }
     const x = evt.touches[0].clientX;
     const y = evt.touches[0].clientY;
     const time = this.getCurrentTime();
@@ -81,6 +89,10 @@ class TouchHandler extends Component<TouchHandlerProps, TouchHandlerState> {
   };
 
   handleTouchMove = (evt: React.TouchEvent<HTMLDivElement>) => {
+    if (this.isMultiTouch || evt.touches.length > 1) {
+      this.isMultiTouch = true;
+      return;
+    }
     const x = evt.touches[0].clientX;
     const y = evt.touches[0].clientY;
     const time = this.getCurrentTime();
@@ -121,8 +133,22 @@ class TouchHandler extends Component<TouchHandlerProps, TouchHandlerState> {
     this.setState({ last: { x, y, velocityX, velocityY, time } });
   };
 
-  handleTouchEnd = () => {
+  handleTouchEnd = (evt: React.TouchEvent<HTMLDivElement>) => {
     const { last, start, hasDragged } = this.state;
+    if (this.isMultiTouch) {
+      if (evt.touches.length > 0) return;
+      this.isMultiTouch = false;
+      // A drag that was under way when the pinch began still has to settle.
+      if (hasDragged && last && start)
+        this.props.onDragRelease({
+          deltaX: last.x - start.x,
+          deltaY: last.y - start.y,
+          velocityX: 0,
+          velocityY: 0
+        });
+      this.setState({ start: null, last: null, hasDragged: false });
+      return;
+    }
     if (!last || !start) return;
 
     const { velocityX, velocityY } = last;

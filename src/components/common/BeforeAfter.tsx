@@ -223,8 +223,10 @@ class BeforeAfter extends React.Component<BeforeAfterProps, BeforeAfterState> {
       Math.max(fittedHeight(before, width), fittedHeight(after, width))
     );
 
+    // Vertical scrolling and pinch-zoom stay with the browser; horizontal
+    // drags are handled here.
     return (
-      <div style={{ touchAction: "pan-y" }}>
+      <div style={{ touchAction: "pan-y pinch-zoom" }}>
         <Header>
           <h4>{title}</h4>
           <Switch>

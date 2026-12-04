@@ -81,7 +81,9 @@ class CarouselLayout extends React.Component<
 
     return (
       <ScrollIntoView isActive={isActive}>
-        <div style={{ touchAction: "pan-y" }}>
+        {/* Vertical scrolling and pinch-zoom stay with the browser; horizontal
+            drags are handled here. */}
+        <div style={{ touchAction: "pan-y pinch-zoom" }}>
           {description ? (
             <NudgeBottom>
               {heading}
