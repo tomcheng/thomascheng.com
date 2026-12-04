@@ -26,6 +26,8 @@ type Comparison = {
 
 type Project = {
   name: string;
+  url: string;
+  // The first mention of the company name in the description links to url.
   description: string;
   comparisons: Comparison[];
   // Screenshots of a web app, framed with a strip of browser chrome.
@@ -35,6 +37,7 @@ type Project = {
 const PROJECTS: Project[] = [
   {
     name: "Substack",
+    url: "https://substack.com",
     description:
       "Substack is a publishing platform for writers and creators. I rebuilt their website editor with more customization options, a cleaner interface and a theming system with seven new themes.",
     showBrowserChrome: true,
@@ -48,6 +51,7 @@ const PROJECTS: Project[] = [
   },
   {
     name: "Loopio",
+    url: "https://loopio.com",
     description:
       "Loopio makes software that helps teams answer RFPs. I co-designed their new project workspace and built it in React, adding an outline for navigating long RFPs and a clearer layout for each question.",
     showBrowserChrome: true,
@@ -61,6 +65,7 @@ const PROJECTS: Project[] = [
   },
   {
     name: "Nulogy",
+    url: "https://nulogy.com",
     description:
       "Nulogy makes software for contract packagers and manufacturers. I redesigned QCloud, their quality control app, to make everyday tasks simpler and less error-prone, and helped build its new React front end.",
     showBrowserChrome: true,
@@ -79,6 +84,7 @@ const PROJECTS: Project[] = [
   },
   {
     name: "FreshBooks",
+    url: "https://www.freshbooks.com",
     description:
       "FreshBooks makes invoicing and accounting software for small businesses. I led the redesign of their dashboard, adding charts of recent income and sections that can be collapsed and reordered.",
     comparisons: [
@@ -95,6 +101,20 @@ const PROJECTS: Project[] = [
     ]
   }
 ];
+
+const linkCompanyName = ({ name, url, description }: Project) => {
+  const index = description.indexOf(name);
+  if (index === -1) return description;
+  return (
+    <>
+      {description.slice(0, index)}
+      <a href={url} target="_blank" rel="noopener noreferrer">
+        {name}
+      </a>
+      {description.slice(index + name.length)}
+    </>
+  );
+};
 
 const ShortDivider = styled.div`
   margin: 25px 25% 20px;
@@ -114,7 +134,7 @@ const Work = () => (
         <NudgeBottom>
           <SectionTitle>{project.name}</SectionTitle>
         </NudgeBottom>
-        <PushBottom>{project.description}</PushBottom>
+        <PushBottom>{linkCompanyName(project)}</PushBottom>
         {project.comparisons.map(comparison => (
           <PushBottom key={comparison.title}>
             <BeforeAfter
