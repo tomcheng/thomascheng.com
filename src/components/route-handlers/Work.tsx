@@ -16,6 +16,8 @@ import qcloudFormsBefore from "../../images/qcloud/forms-before.png";
 import qcloudFormsAfter from "../../images/qcloud/forms-after.png";
 import qcloudFormCreationBefore from "../../images/qcloud/form-creation-before.png";
 import qcloudFormCreationAfter from "../../images/qcloud/form-creation-after.png";
+import qcloudFormFillingBefore from "../../images/qcloud/sheet-filling-landscape-before.png";
+import qcloudFormFillingAfter from "../../images/qcloud/sheet-filling-landscape-after.png";
 import freshbooksDashboardBefore from "../../images/freshbooks/dashboard-before.png";
 import freshbooksDashboardAfter from "../../images/freshbooks/dashboard-after.png";
 import freshbooksReportsBefore from "../../images/freshbooks/reports-before.png";
@@ -86,6 +88,11 @@ const PROJECTS: Project[] = [
         title: "Form Creation",
         before: { url: qcloudFormCreationBefore, width: 1024, height: 768 },
         after: { url: qcloudFormCreationAfter, width: 1024, height: 768 }
+      },
+      {
+        title: "Form Filling",
+        before: { url: qcloudFormFillingBefore, width: 1024, height: 768 },
+        after: { url: qcloudFormFillingAfter, width: 1024, height: 768 }
       }
     ]
   },
