@@ -21,6 +21,7 @@ type LinkPieceProps = {
   isActive: boolean;
   title: string;
   url: string;
+  urlNote?: string;
   width: number;
 };
 
@@ -48,7 +49,7 @@ class LinkPiece extends Component<LinkPieceProps, LinkPieceState> {
   };
 
   render() {
-    const { title, width, height, image, url, isActive } = this.props;
+    const { title, width, height, image, url, urlNote, isActive } = this.props;
     const { containerWidth } = this.state;
     const imageWidth = containerWidth;
     const imageHeight = Math.round((height / width) * containerWidth);
@@ -62,9 +63,12 @@ class LinkPiece extends Component<LinkPieceProps, LinkPieceState> {
           <NudgeBottom>
             <div style={{ display: "flex", justifyContent: "space-between" }}>
               <h4>{title}</h4>
-              <a href={url} target="_blank" rel="noopener noreferrer">
-                {displayUrl(url)}
-              </a>
+              <span>
+                <a href={url} target="_blank" rel="noopener noreferrer">
+                  {displayUrl(url)}
+                </a>
+                {urlNote && ` (${urlNote})`}
+              </span>
             </div>
           </NudgeBottom>
           <a href={url} target="_blank" rel="noopener noreferrer">

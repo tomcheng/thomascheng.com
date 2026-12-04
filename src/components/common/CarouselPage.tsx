@@ -59,6 +59,7 @@ class CarouselPage extends Component<CarouselPageProps, CarouselPageState> {
                     title={piece.title}
                     image={piece.image}
                     url={piece.url}
+                    urlNote={piece.urlNote}
                     width={piece.width}
                     height={piece.height}
                     isActive={index === activeIndex}

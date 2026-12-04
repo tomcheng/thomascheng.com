@@ -17,6 +17,7 @@ const Apps = () => (
         type: "link",
         title: "Insult Institute",
         url: "https://insultinstitute.org",
+        urlNote: "NSFW",
         width: 704,
         height: 468,
         image: img0
