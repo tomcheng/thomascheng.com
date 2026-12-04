@@ -27,6 +27,8 @@ type Comparison = {
 type Project = {
   name: string;
   url: string;
+  // The year the work shipped.
+  year: number;
   // The first mention of the company name in the description links to url.
   description: string;
   comparisons: Comparison[];
@@ -37,6 +39,7 @@ type Project = {
 const PROJECTS: Project[] = [
   {
     name: "Substack",
+    year: 2026,
     url: "https://substack.com",
     description:
       "Substack is a publishing platform for writers and creators. I rebuilt their website editor with more customization options, a cleaner interface and a theming system with seven new themes.",
@@ -51,6 +54,7 @@ const PROJECTS: Project[] = [
   },
   {
     name: "Loopio",
+    year: 2021,
     url: "https://loopio.com",
     description:
       "Loopio makes software that helps teams answer RFPs. I co-designed their new project workspace and built it in React, adding an outline for navigating long RFPs and a clearer layout for each question.",
@@ -65,6 +69,7 @@ const PROJECTS: Project[] = [
   },
   {
     name: "Nulogy",
+    year: 2015,
     url: "https://nulogy.com",
     description:
       "Nulogy makes software for contract packagers and manufacturers. I redesigned QCloud, their quality control app, to make everyday tasks simpler and less error-prone, and helped build its new React front end.",
@@ -84,6 +89,7 @@ const PROJECTS: Project[] = [
   },
   {
     name: "FreshBooks",
+    year: 2012,
     url: "https://www.freshbooks.com",
     description:
       "FreshBooks makes invoicing and accounting software for small businesses. I led the redesign of their dashboard, adding charts of recent income and sections that can be collapsed and reordered.",
@@ -116,6 +122,11 @@ const linkCompanyName = ({ name, url, description }: Project) => {
   );
 };
 
+const Year = styled.span`
+  margin-left: 8px;
+  color: #999;
+`;
+
 const ShortDivider = styled.div`
   margin: 25px 25% 20px;
   border-bottom: 1px solid #ddd;
@@ -132,7 +143,10 @@ const Work = () => (
       <Fragment key={project.name}>
         {index > 0 && <ShortDivider />}
         <NudgeBottom>
-          <SectionTitle>{project.name}</SectionTitle>
+          <SectionTitle>
+            {project.name}
+            <Year>{project.year}</Year>
+          </SectionTitle>
         </NudgeBottom>
         <PushBottom>{linkCompanyName(project)}</PushBottom>
         {project.comparisons.map(comparison => (
