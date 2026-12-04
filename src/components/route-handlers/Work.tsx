@@ -49,7 +49,7 @@ const PROJECTS: Project[] = [
   {
     name: "Loopio",
     description:
-      "Loopio provides software for answering RFPs. Co-designed and built its new project workspace in React, with an outline for navigating long RFPs and a cleaner layout for each question.",
+      "Loopio makes software that helps teams answer RFPs. I co-designed their new project workspace and built it in React, adding an outline for navigating long RFPs and a clearer layout for each question.",
     showBrowserChrome: true,
     comparisons: [
       {
