@@ -2,6 +2,7 @@ import React from "react";
 import styled from "styled-components";
 import Caption from "./Caption";
 import ImageHeader from "./ImageHeader";
+import ImageLabel from "./ImageLabel";
 import NudgeBottom from "./NudgeBottom";
 import ScrollIntoView from "./ScrollIntoView";
 import Carousel from "./Carousel";
@@ -29,6 +30,8 @@ type CarouselLayoutProps = {
   width: number;
   description?: string;
   title?: string;
+  // Shows the title as a quiet label, for a carousel within a larger piece.
+  isTitleLabel?: boolean;
   startYear?: number;
   endYear?: number;
 };
@@ -62,10 +65,19 @@ class CarouselLayout extends React.Component<
   };
 
   render() {
-    const { description, title, startYear, endYear, isActive, ...other } =
-      this.props;
+    const {
+      description,
+      title,
+      isTitleLabel,
+      startYear,
+      endYear,
+      isActive,
+      ...other
+    } = this.props;
     const counter = this.renderCounter();
-    const heading = (
+    const heading = isTitleLabel ? (
+      <ImageLabel>{title}</ImageLabel>
+    ) : (
       <h4>
         {title}
         {startYear !== undefined && <Years start={startYear} end={endYear} />}

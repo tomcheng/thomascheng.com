@@ -5,7 +5,6 @@ import BeforeAfter, { type BeforeAfterImage } from "../common/BeforeAfter";
 import CarouselLayout from "../common/CarouselLayout";
 import PageFooter from "../common/PageFooter";
 import PushBottom from "../common/PushBottom";
-import SectionTitle from "../common/SectionTitle";
 import TextLink from "../common/TextLink";
 import Years from "../common/Years";
 import substackEditorBefore from "../../images/substack/website-editor-before.png";
@@ -97,7 +96,7 @@ const PROJECTS: Project[] = [
       "Nulogy makes software for contract packagers and manufacturers. I redesigned QCloud, their quality control app, to make everyday tasks simpler and less error-prone, and helped build its new React front end.",
     comparisons: [
       {
-        title: "Forms",
+        title: "QCloud Forms",
         before: { url: qcloudFormsBefore, width: 1024, height: 768 },
         after: { url: qcloudFormsAfter, width: 1024, height: 768 }
       },
@@ -127,7 +126,7 @@ const PROJECTS: Project[] = [
         after: { url: freshbooksDashboardAfter, width: 840, height: 710 }
       },
       {
-        title: "Reports",
+        title: "Reports Page",
         before: { url: freshbooksReportsBefore, width: 1077, height: 344 },
         after: { url: freshbooksReportsAfter, width: 840, height: 710 }
       },
@@ -213,13 +212,13 @@ const Work = () => (
       <Fragment key={project.name}>
         {index > 0 && <ShortDivider />}
         <TitleRow>
-          <SectionTitle>
+          <h3>
             {project.name}
             <Years
               start={project.startYear}
               end={project.endYear ?? "Present"}
             />
-          </SectionTitle>
+          </h3>
         </TitleRow>
         <Description>{linkCompanyName(project)}</Description>
         <PushBottom>
@@ -236,6 +235,7 @@ const Work = () => (
             <Comparison key={gallery.title}>
               <ResponsiveCarousel
                 title={gallery.title}
+                isTitleLabel
                 images={gallery.images}
                 width={gallery.width}
                 height={gallery.height}

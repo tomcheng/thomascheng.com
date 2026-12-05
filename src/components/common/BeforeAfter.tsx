@@ -5,6 +5,7 @@ import { cubicInOut } from "../../utils/easings";
 import { constrain } from "../../utils/math";
 import Caption from "./Caption";
 import ImageHeader from "./ImageHeader";
+import ImageLabel from "./ImageLabel";
 import TouchHandler, {
   type DragEvent,
   type DragReleaseEvent
@@ -238,7 +239,7 @@ class BeforeAfter extends React.Component<BeforeAfterProps, BeforeAfterState> {
     return (
       <div style={{ touchAction: "pan-y pinch-zoom" }}>
         <ImageHeader>
-          <h4>{title}</h4>
+          <ImageLabel>{title}</ImageLabel>
           <Switch>
             <SwitchOption $on={1 - ratio} onClick={() => this.animateTo(0)}>
               before
