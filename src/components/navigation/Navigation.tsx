@@ -14,7 +14,9 @@ const LINKS: Link[] = [
   { title: "Contact", path: "/contact", hiddenOnMobile: true }
 ];
 
-const Header = styled.div`
+// On the phone home page the bar is just the links on the page's grey: the
+// page doesn't scroll, and the logo is already shown large in the middle.
+const Header = styled.div<{ $isHome: boolean }>`
   background-color: rgba(255, 255, 255, 0.96);
   border-bottom: 1px solid #e0e0e0;
   top: 0;
@@ -25,6 +27,12 @@ const Header = styled.div`
 
   @media (max-width: ${breakpoints.xs.max}px) {
     height: 56px;
+    ${props =>
+      props.$isHome &&
+      `
+      background-color: transparent;
+      border-bottom-color: transparent;
+    `}
   }
   @media (min-width: ${breakpoints.sm.min}px) {
     height: 64px;
@@ -40,9 +48,12 @@ const HeaderContainer = styled(Container)`
   height: 100%;
 `;
 
-const MobileLink = styled(NavLink)`
+const MobileLink = styled(NavLink)<{ $isHome: boolean }>`
   @media (min-width: ${breakpoints.sm.min}px) {
     display: none;
+  }
+  @media (max-width: ${breakpoints.xs.max}px) {
+    visibility: ${props => (props.$isHome ? "hidden" : "visible")};
   }
 `;
 
@@ -161,9 +172,9 @@ const Navigation = () => {
 
   const LinkComponent = isHome ? NavLinkHome : StyledNavLink;
   return (
-    <Header>
+    <Header $isHome={isHome}>
       <HeaderContainer>
-        <MobileLink to="/">
+        <MobileLink to="/" $isHome={isHome} tabIndex={isHome ? -1 : undefined}>
           <Logo />
         </MobileLink>
         <DesktopLink to="/">
