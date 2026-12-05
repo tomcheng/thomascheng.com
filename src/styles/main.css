@@ -114,7 +114,7 @@ li:last-child {
 /* Phones: larger text, so it reads comfortably without zooming. */
 @media (max-width: 733px) {
   body {
-    padding-top: 72px;
+    padding-top: 80px;
     font-size: 15px;
     line-height: 24px;
   }

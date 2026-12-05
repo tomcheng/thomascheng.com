@@ -2,7 +2,7 @@ import styled from "styled-components";
 import breakpoints from "../../utils/breakpoints";
 
 // Side padding of the page on phones.
-export const MOBILE_GUTTER = 20;
+export const MOBILE_GUTTER = 24;
 
 const Container = styled.div`
   padding-left: ${MOBILE_GUTTER}px;
