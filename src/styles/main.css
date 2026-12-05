@@ -1,5 +1,5 @@
-/* Text is sans-serif; headings and small italic captions are serif; the name
-   in the header is Raleway. Loaded in index.html. */
+/* Text is sans-serif; headings and the header tagline are serif; the name in
+   the header is Raleway. Loaded in index.html. */
 :root {
   --font-sans: Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-serif: Lora, Georgia, "Times New Roman", Times, serif;

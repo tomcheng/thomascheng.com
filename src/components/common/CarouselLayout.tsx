@@ -15,7 +15,6 @@ const StackedHeader = styled(ImageHeader)`
 
 // Clicking it goes to the next image.
 const Counter = styled(Caption)`
-  color: #aaa;
   cursor: pointer;
   min-width: 45px;
   text-align: right;
