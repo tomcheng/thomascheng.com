@@ -8,7 +8,6 @@ import {
   elasticOut,
   sineIn
 } from "../../utils/easings";
-import breakpoints from "../../utils/breakpoints";
 import { constrain } from "../../utils/math";
 import TouchHandler, {
   type DragEvent,
@@ -43,8 +42,14 @@ const wiggle = keyframes`
   }
 `;
 
+// On desktop the frame itself is rounded, so images sliding through it are
+// clipped at its corners; on phones it bleeds to the screen edges and each
+// image is rounded instead.
 const Container = styled.div<{ $isMobile: boolean; $shouldWiggle: boolean }>`
   overflow: hidden;
+  /* Safari otherwise skips the rounded clip while the list is transformed. */
+  isolation: isolate;
+  border-radius: ${props => (props.$isMobile ? 0 : "var(--image-radius)")};
   position: relative;
   cursor: pointer;
   margin-left: ${props => (props.$isMobile ? -MOBILE_PADDING + "px" : 0)};
@@ -65,13 +70,9 @@ const Item = styled.div<{ $isMobile: boolean }>`
   padding-right: ${props => (props.$isMobile ? MOBILE_PADDING + "px" : "0")};
 `;
 
-const Image = styled.img`
+const Image = styled.img<{ $isMobile: boolean }>`
   display: block;
-
-  @media (max-width: ${breakpoints.xs.max}px) {
-    border-radius: 3px;
-    background-clip: padding-box;
-  }
+  border-radius: ${props => (props.$isMobile ? "var(--image-radius)" : 0)};
 `;
 
 const ReturnIndicator = styled(Icon)<{
@@ -372,7 +373,12 @@ class Carousel extends React.Component<CarouselProps, CarouselState> {
                 $isMobile={isMobile}
                 style={{ width: frameWidth }}
               >
-                <Image src={image} width={imageWidth} height={imageHeight} />
+                <Image
+                  src={image}
+                  width={imageWidth}
+                  height={imageHeight}
+                  $isMobile={isMobile}
+                />
               </Item>
             ))}
           </List>

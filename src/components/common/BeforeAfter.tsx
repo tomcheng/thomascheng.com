@@ -61,8 +61,7 @@ const Frame = styled.div<{ $height: number }>`
   position: relative;
   cursor: pointer;
   user-select: none;
-  border-radius: 3px;
-  background-clip: padding-box;
+  border-radius: var(--image-radius);
   height: ${props => props.$height}px;
 `;
 

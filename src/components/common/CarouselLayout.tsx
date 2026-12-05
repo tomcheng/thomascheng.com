@@ -13,8 +13,9 @@ const StackedHeader = styled(ImageHeader)`
   display: block;
 `;
 
-// Clicking it goes to the next image.
+// In the grey of the years beside a title. Clicking it goes to the next image.
 const Counter = styled(Caption)`
+  color: #999;
   cursor: pointer;
   min-width: 45px;
   text-align: right;

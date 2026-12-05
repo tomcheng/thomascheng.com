@@ -4,6 +4,8 @@
   --font-sans: Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-serif: Lora, Georgia, "Times New Roman", Times, serif;
   --font-display: Raleway, sans-serif;
+  /* Rounded corners on screenshots and photos. */
+  --image-radius: 4px;
 }
 
 * {

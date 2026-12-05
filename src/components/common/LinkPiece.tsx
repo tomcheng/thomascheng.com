@@ -10,11 +10,7 @@ const displayUrl = (url: string) => url.replace(/^https?:\/\//, "");
 
 const Image = styled.img`
   display: block;
-
-  @media (max-width: ${breakpoints.xs.max}px) {
-    border-radius: 3px;
-    background-clip: padding-box;
-  }
+  border-radius: var(--image-radius);
 `;
 
 // The link beside the title, on phones kept at the desktop size rather than
