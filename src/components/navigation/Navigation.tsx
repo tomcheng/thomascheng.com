@@ -133,13 +133,24 @@ const StyledNavLink = styled(NavLink)`
   }
 `;
 
-// On the home page no link is active, so all are shown in the body grey.
+// On the home page no link is active, so all are shown in the body grey; on
+// phones, where they stand alone above the logo, in medium dark grey.
 const NavLinkHome = styled(StyledNavLink)`
   &&,
   &&:hover,
   &&:active {
     color: #666;
     opacity: 1;
+  }
+
+  @media (max-width: ${breakpoints.xs.max}px) {
+    font-weight: 500;
+
+    &&,
+    &&:hover,
+    &&:active {
+      color: #333;
+    }
   }
 `;
 
