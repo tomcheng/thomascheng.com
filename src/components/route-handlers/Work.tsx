@@ -195,7 +195,13 @@ const Description = styled.div`
 // Tighter than PushBottom: sets of one company read as a group.
 const Comparison = styled.div`
   & + & {
-    margin-top: 16px;
+    margin-top: 20px;
+  }
+
+  @media (max-width: ${breakpoints.xs.max}px) {
+    & + & {
+      margin-top: 16px;
+    }
   }
 `;
 
