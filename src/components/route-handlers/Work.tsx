@@ -23,6 +23,8 @@ import freshbooksDashboardBefore from "../../images/freshbooks/dashboard-before.
 import freshbooksDashboardAfter from "../../images/freshbooks/dashboard-after.png";
 import freshbooksReportsBefore from "../../images/freshbooks/reports-before.png";
 import freshbooksReportsAfter from "../../images/freshbooks/reports-after.png";
+import freshbooksClientBefore from "../../images/freshbooks/client-before.png";
+import freshbooksClientAfter from "../../images/freshbooks/client-after.png";
 import freshbooksStyleGuide1 from "../../images/freshbooks/styleguide-1.png";
 import freshbooksStyleGuide2 from "../../images/freshbooks/styleguide-2.png";
 import freshbooksStyleGuide3 from "../../images/freshbooks/styleguide-3.png";
@@ -129,6 +131,11 @@ const PROJECTS: Project[] = [
         title: "Reports",
         before: { url: freshbooksReportsBefore, width: 1077, height: 344 },
         after: { url: freshbooksReportsAfter, width: 840, height: 710 }
+      },
+      {
+        title: "Client Page",
+        before: { url: freshbooksClientBefore, width: 840, height: 714 },
+        after: { url: freshbooksClientAfter, width: 840, height: 710 }
       }
     ],
     galleries: [
