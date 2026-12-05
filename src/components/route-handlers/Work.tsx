@@ -63,7 +63,7 @@ const PROJECTS: Project[] = [
     endYear: 2026,
     url: "https://substack.com",
     description:
-      "Substack is a publishing platform for writers and creators. I rebuilt their website editor with more customization options, a cleaner interface and a theming system with seven new themes.",
+      "Substack is a publishing platform for writers and creators. I rebuilt their website editor with more customization options, a cleaner interface and a theming system with several new themes.",
     comparisons: [
       {
         title: "Website Editor",
