@@ -197,12 +197,6 @@ const Comparison = styled.div`
   & + & {
     margin-top: 20px;
   }
-
-  @media (max-width: ${breakpoints.xs.max}px) {
-    & + & {
-      margin-top: 24px;
-    }
-  }
 `;
 
 const ResponsiveCarousel = withResponsiveness(CarouselLayout);
