@@ -14,7 +14,7 @@
 
 body {
   /* Clears the fixed header, plus room above the page's first line. */
-  padding-top: 101px;
+  padding-top: 100px;
   margin: 0;
   font-family: var(--font-sans);
   font-size: 14px;
@@ -114,7 +114,7 @@ li:last-child {
 /* Phones: larger text, so it reads comfortably without zooming. */
 @media (max-width: 733px) {
   body {
-    padding-top: 88px;
+    padding-top: 72px;
     font-size: 15px;
     line-height: 24px;
   }

@@ -10,7 +10,7 @@ import img5 from "../../images/logos/logo_6.jpg";
 // Offsets the body's top padding, which leaves room above other pages' first
 // line, so the image sits as close under the header as it always has.
 const RandomImageHome = styled(RandomImage)`
-  margin-top: 13px;
+  margin-top: 14px;
   background-color: #ddd;
 `;
 
