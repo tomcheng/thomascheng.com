@@ -120,7 +120,7 @@ const PROJECTS: Project[] = [
     endYear: 2014,
     url: "https://www.freshbooks.com",
     description:
-      "FreshBooks makes invoicing and accounting software for small businesses. I led the redesign of their dashboard, adding charts of recent income and sections that can be collapsed and reordered.",
+      "FreshBooks makes invoicing and accounting software for small businesses. I led the redesign of several key surfaces, including the dashboard, reports page and client page. I also developed a set of visual guidelines to document their design language for internal use.",
     comparisons: [
       {
         title: "Dashboard",
