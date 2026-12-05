@@ -78,7 +78,7 @@ const PROJECTS: Project[] = [
     endYear: 2020,
     url: "https://loopio.com",
     description:
-      "Loopio makes software that helps teams answer RFPs. I co-designed their new project workspace and built it in React, adding an outline for navigating long RFPs and a clearer layout for each question.",
+      "Loopio makes software that helps teams answer RFPs. I co-designed their new project workspace and built it in React, adding an outline for navigating long RFPs and a clearer layout for each question. We also developed an internal design system called LoopUI.",
     comparisons: [
       {
         title: "Project Workspace",
