@@ -2,8 +2,8 @@ import styled from "styled-components";
 import breakpoints from "../../utils/breakpoints";
 
 const SectionTitle = styled.h3`
-  font-size: 13px;
-  line-height: 20px;
+  font-size: 16px;
+  line-height: 22px;
   letter-spacing: 0.5px;
   text-transform: uppercase;
 

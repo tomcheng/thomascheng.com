@@ -1,21 +1,28 @@
+/* Text is sans-serif; headings and small italic captions are serif; the name
+   in the header is Raleway. Loaded in index.html. */
+:root {
+  --font-sans: Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: Lora, Georgia, "Times New Roman", Times, serif;
+  --font-display: Raleway, sans-serif;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
-  padding-top: 65px;
+  /* Clears the fixed header, plus room above the page's first line. */
+  padding-top: 101px;
   margin: 0;
-  font-family: Lora, Georgia, "Times New Roman", Times, serif;
-  font-size: 13px;
-  line-height: 20px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 22px;
+  /* Thinner, crisper text on macOS, which otherwise draws text heavier than
+     designed. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   color: #666;
   background-color: #f0f0f0;
-}
-
-@media (min-width: 734px) {
-  body {
-    padding-top: 95px;
-  }
 }
 
 html {
@@ -68,19 +75,27 @@ h7 {
   margin: 0;
 }
 h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  color: #333;
+}
+h2,
 h4 {
   font-weight: 700;
 }
 h2 {
-  color: #333;
   font-size: 18px;
   line-height: 24px;
 }
-h3,
+h3 {
+  font-size: 14px;
+  line-height: 22px;
+}
+/* Titles over images, a touch larger than the text around them. */
 h4 {
-  line-height: 20px;
-  color: #333;
-  font-size: 13px;
+  font-size: 15px;
+  line-height: 22px;
 }
 
 ul {
@@ -97,7 +112,7 @@ li:last-child {
 /* Phones: larger text, so it reads comfortably without zooming. */
 @media (max-width: 733px) {
   body {
-    padding-top: 80px;
+    padding-top: 88px;
     font-size: 15px;
     line-height: 24px;
   }

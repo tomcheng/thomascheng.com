@@ -107,7 +107,7 @@ const TriggerContainer = styled.div`
 `;
 
 const Trigger = styled.div<{ $isFlashing: boolean }>`
-  font-family: Raleway, sans-serif;
+  font-family: var(--font-display);
   transition: all 0.06s ease-in;
   color: ${props => (props.$isFlashing ? "#fff" : "#333")};
   font-weight: 900;
@@ -125,6 +125,8 @@ const Trigger = styled.div<{ $isFlashing: boolean }>`
 `;
 
 const Subtitle = styled.div`
+  font-family: var(--font-serif);
+
   .is-flashing & {
     opacity: 0;
   }

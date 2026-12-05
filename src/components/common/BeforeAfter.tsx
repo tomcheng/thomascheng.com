@@ -3,8 +3,8 @@ import styled from "styled-components";
 import Animations from "../../utils/animations";
 import { cubicInOut } from "../../utils/easings";
 import { constrain } from "../../utils/math";
-import breakpoints from "../../utils/breakpoints";
-import NudgeBottom from "./NudgeBottom";
+import Caption from "./Caption";
+import ImageHeader from "./ImageHeader";
 import TouchHandler, {
   type DragEvent,
   type DragReleaseEvent
@@ -54,12 +54,6 @@ type BeforeAfterState = {
   ratioAtDragStart: number;
 };
 
-const Header = styled(NudgeBottom)`
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-`;
-
 // Rounded like the images on the other pages, without a border.
 const Frame = styled.div<{ $height: number }>`
   overflow: hidden;
@@ -99,19 +93,9 @@ const Image = styled.img.attrs({ loading: "lazy", decoding: "async" })<{
   pointer-events: none;
 `;
 
-// "before / after", in the italic grey of the carousels' "1 of 4" counter.
-const Switch = styled.div`
-  user-select: none;
-  white-space: nowrap;
-  font-style: italic;
-  font-size: 12px;
-  line-height: 19px;
+// "before / after", with the shown image's word darker.
+const Switch = styled(Caption)`
   color: #ccc;
-
-  @media (max-width: ${breakpoints.xs.max}px) {
-    font-size: 14px;
-    line-height: 24px;
-  }
 `;
 
 // Darkens from #ccc to #777 as `$on` goes from 0 to 1, so the words cross-fade
@@ -254,7 +238,7 @@ class BeforeAfter extends React.Component<BeforeAfterProps, BeforeAfterState> {
     // drags are handled here.
     return (
       <div style={{ touchAction: "pan-y pinch-zoom" }}>
-        <Header>
+        <ImageHeader>
           <h4>{title}</h4>
           <Switch>
             <SwitchOption $on={1 - ratio} onClick={() => this.animateTo(0)}>
@@ -265,7 +249,7 @@ class BeforeAfter extends React.Component<BeforeAfterProps, BeforeAfterState> {
               after
             </SwitchOption>
           </Switch>
-        </Header>
+        </ImageHeader>
         <TouchHandler
           onDrag={this.handleDrag}
           onDragRelease={this.handleDragRelease}

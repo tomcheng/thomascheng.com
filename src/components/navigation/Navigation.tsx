@@ -27,7 +27,7 @@ const Header = styled.div`
     height: 56px;
   }
   @media (min-width: ${breakpoints.sm.min}px) {
-    height: 70px;
+    height: 64px;
     display: flex;
     align-items: center;
   }
@@ -54,17 +54,20 @@ const DesktopLink = styled(NavLink)`
 
 const Name = styled.div`
   color: #333;
-  font-size: 14px;
+  font-size: 16px;
+  line-height: 18px;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  font-family: Raleway, sans-serif;
+  font-family: var(--font-display);
 `;
 
 const Position = styled.div`
   color: #666;
+  font-family: var(--font-serif);
   font-style: italic;
   font-size: 13px;
+  line-height: 18px;
 `;
 
 const Nav = styled.div`
@@ -79,26 +82,16 @@ const Nav = styled.div`
 
 const NavItem = styled.div<{ $hiddenOnMobile?: boolean }>`
   color: #333;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 14px;
   line-height: 19px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
 
   @media (max-width: ${breakpoints.xs.max}px) {
     display: ${props => (props.$hiddenOnMobile ? "none" : "block")};
   }
-  @media (min-width: ${breakpoints.sm.min}px) {
-    font-size: 13px;
-    text-transform: none;
-    font-weight: 400;
-    line-height: 19px;
-    letter-spacing: 0;
-  }
 `;
 
 const StyledNavLink = styled(NavLink)`
-  opacity: 0.2;
+  opacity: 0.35;
   color: #333;
   display: block;
   line-height: 40px;
@@ -112,6 +105,7 @@ const StyledNavLink = styled(NavLink)`
 
   &.active {
     opacity: 1;
+    font-weight: 500;
   }
   &:hover,
   &:active {
@@ -132,8 +126,11 @@ const NavLinkHome = styled(StyledNavLink)`
 const NavText = styled.span`
   padding-bottom: 3px;
 
+  .active & {
+    border-bottom: 3px solid #333;
+  }
+  /* Not on phones, where a tapped link would keep its hover underline. */
   @media (min-width: ${breakpoints.sm.min}px) {
-    .active &,
     &:hover {
       border-bottom: 3px solid #333;
     }

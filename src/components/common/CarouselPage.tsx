@@ -1,6 +1,7 @@
 import { Component } from "react";
+import styled from "styled-components";
+import breakpoints from "../../utils/breakpoints";
 import withResponsiveness from "../../higher-order-components/withResponsiveness";
-import PushBottom from "./PushBottom";
 import CarouselLayout from "./CarouselLayout";
 import LinkPiece from "./LinkPiece";
 import PageFooter from "./PageFooter";
@@ -8,6 +9,15 @@ import type { Piece } from "../../types/piece";
 
 // Minimum pieces before the scroll-to-top footer is worth showing.
 const MIN_PIECES_FOR_FOOTER = 3;
+
+// Space between pieces, more than PushBottom so each reads on its own.
+const PieceSpacing = styled.div`
+  margin-bottom: 32px;
+
+  @media (max-width: ${breakpoints.xs.max}px) {
+    margin-bottom: 48px;
+  }
+`;
 
 type CarouselPageProps = {
   isMobile: boolean;
@@ -35,7 +45,7 @@ class CarouselPage extends Component<CarouselPageProps, CarouselPageState> {
           switch (piece.type) {
             case "carousel":
               return (
-                <PushBottom
+                <PieceSpacing
                   key={piece.title}
                   onClick={() => {
                     this.handleClickPiece(index);
@@ -52,11 +62,11 @@ class CarouselPage extends Component<CarouselPageProps, CarouselPageState> {
                     isMobile={isMobile}
                     isActive={index === activeIndex}
                   />
-                </PushBottom>
+                </PieceSpacing>
               );
             case "link":
               return (
-                <PushBottom key={piece.title}>
+                <PieceSpacing key={piece.title}>
                   <LinkPiece
                     title={piece.title}
                     startYear={piece.startYear}
@@ -67,7 +77,7 @@ class CarouselPage extends Component<CarouselPageProps, CarouselPageState> {
                     height={piece.height}
                     isActive={index === activeIndex}
                   />
-                </PushBottom>
+                </PieceSpacing>
               );
             default:
               return null;

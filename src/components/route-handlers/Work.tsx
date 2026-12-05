@@ -3,7 +3,6 @@ import styled from "styled-components";
 import breakpoints from "../../utils/breakpoints";
 import BeforeAfter, { type BeforeAfterImage } from "../common/BeforeAfter";
 import CarouselLayout from "../common/CarouselLayout";
-import NudgeBottom from "../common/NudgeBottom";
 import PageFooter from "../common/PageFooter";
 import PushBottom from "../common/PushBottom";
 import SectionTitle from "../common/SectionTitle";
@@ -168,6 +167,15 @@ const linkCompanyName = ({ name, url, description }: Project) => {
   );
 };
 
+// Closer than NudgeBottom, so the title reads with its description.
+const TitleRow = styled.div`
+  margin-bottom: 2px;
+
+  @media (max-width: ${breakpoints.xs.max}px) {
+    margin-bottom: 4px;
+  }
+`;
+
 const ShortDivider = styled.div`
   margin: 40px 25% 36px;
   border-bottom: 2px solid #ddd;
@@ -204,7 +212,7 @@ const Work = () => (
     {PROJECTS.map((project, index) => (
       <Fragment key={project.name}>
         {index > 0 && <ShortDivider />}
-        <NudgeBottom>
+        <TitleRow>
           <SectionTitle>
             {project.name}
             <Years
@@ -212,7 +220,7 @@ const Work = () => (
               end={project.endYear ?? "Present"}
             />
           </SectionTitle>
-        </NudgeBottom>
+        </TitleRow>
         <Description>{linkCompanyName(project)}</Description>
         <PushBottom>
           {project.comparisons.map(comparison => (

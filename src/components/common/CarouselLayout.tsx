@@ -1,32 +1,24 @@
 import React from "react";
 import styled from "styled-components";
-import breakpoints from "../../utils/breakpoints";
+import Caption from "./Caption";
+import ImageHeader from "./ImageHeader";
 import NudgeBottom from "./NudgeBottom";
 import ScrollIntoView from "./ScrollIntoView";
 import Carousel from "./Carousel";
 import Years from "./Years";
 
-const HeaderWithTitleOnly = styled(NudgeBottom)`
-  display: flex;
-  justify-content: space-between;
+// The title, description and counter stacked, for a carousel with a
+// description.
+const StackedHeader = styled(ImageHeader)`
+  display: block;
 `;
 
-const Counter = styled.div`
-  user-select: none;
+// Clicking it goes to the next image.
+const Counter = styled(Caption)`
   color: #aaa;
   cursor: pointer;
-  font-size: 12px;
-  line-height: 19px;
-  font-weight: 400;
-  font-style: italic;
-  align-self: flex-end;
   min-width: 45px;
   text-align: right;
-
-  @media (max-width: ${breakpoints.xs.max}px) {
-    font-size: 14px;
-    line-height: 24px;
-  }
 `;
 
 type CarouselLayoutProps = {
@@ -72,6 +64,7 @@ class CarouselLayout extends React.Component<
   render() {
     const { description, title, startYear, endYear, isActive, ...other } =
       this.props;
+    const counter = this.renderCounter();
     const heading = (
       <h4>
         {title}
@@ -85,16 +78,24 @@ class CarouselLayout extends React.Component<
             drags are handled here. */}
         <div style={{ touchAction: "pan-y pinch-zoom" }}>
           {description ? (
-            <NudgeBottom>
+            <StackedHeader>
               {heading}
-              <NudgeBottom>{description}</NudgeBottom>
-              <NudgeBottom>{this.renderCounter()}</NudgeBottom>
-            </NudgeBottom>
+              {/* The last line's own margin would collapse into the
+                  header's and widen the gap above the carousel. */}
+              {counter ? (
+                <>
+                  <NudgeBottom>{description}</NudgeBottom>
+                  {counter}
+                </>
+              ) : (
+                description
+              )}
+            </StackedHeader>
           ) : (
-            <HeaderWithTitleOnly>
+            <ImageHeader>
               {heading}
-              {this.renderCounter()}
-            </HeaderWithTitleOnly>
+              {counter}
+            </ImageHeader>
           )}
           <Carousel
             {...other}

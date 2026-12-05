@@ -1,7 +1,7 @@
 import { Component } from "react";
 import styled from "styled-components";
 import breakpoints from "../../utils/breakpoints";
-import NudgeBottom from "./NudgeBottom";
+import ImageHeader from "./ImageHeader";
 import ScrollIntoView from "./ScrollIntoView";
 import TextLink from "./TextLink";
 import Years from "./Years";
@@ -14,6 +14,14 @@ const Image = styled.img`
   @media (max-width: ${breakpoints.xs.max}px) {
     border-radius: 3px;
     background-clip: padding-box;
+  }
+`;
+
+// The link beside the title, on phones kept at the desktop size rather than
+// the larger phone body text, so it stays quieter than the title.
+const Link = styled.span`
+  @media (max-width: ${breakpoints.xs.max}px) {
+    font-size: 14px;
   }
 `;
 
@@ -64,20 +72,18 @@ class LinkPiece extends Component<LinkPieceProps, LinkPieceState> {
             this.containerEl = el;
           }}
         >
-          <NudgeBottom>
-            <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <h4>
-                {title}
-                {startYear !== undefined && <Years start={startYear} />}
-              </h4>
-              <span>
-                <TextLink href={url} target="_blank" rel="noopener noreferrer">
-                  {displayUrl(url)}
-                </TextLink>
-                {urlNote && ` (${urlNote})`}
-              </span>
-            </div>
-          </NudgeBottom>
+          <ImageHeader>
+            <h4>
+              {title}
+              {startYear !== undefined && <Years start={startYear} />}
+            </h4>
+            <Link>
+              <TextLink href={url} target="_blank" rel="noopener noreferrer">
+                {displayUrl(url)}
+              </TextLink>
+              {urlNote && ` (${urlNote})`}
+            </Link>
+          </ImageHeader>
           <a href={url} target="_blank" rel="noopener noreferrer">
             <Image
               src={image}
