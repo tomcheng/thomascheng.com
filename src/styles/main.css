@@ -114,8 +114,6 @@ li:last-child {
 @media (max-width: 733px) {
   body {
     padding-top: 80px;
-    font-size: 15px;
-    line-height: 24px;
   }
   h2 {
     font-size: 20px;
