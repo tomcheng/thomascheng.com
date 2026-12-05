@@ -46,7 +46,11 @@ const MobileLink = styled(NavLink)`
   }
 `;
 
+// The name and tagline on one line, like a title and its years.
 const DesktopLink = styled(NavLink)`
+  display: flex;
+  align-items: baseline;
+
   @media (max-width: ${breakpoints.xs.max}px) {
     display: none;
   }
@@ -54,20 +58,25 @@ const DesktopLink = styled(NavLink)`
 
 const Name = styled.div`
   color: #333;
-  font-size: 16px;
-  line-height: 18px;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 700;
+  font-family: var(--font-serif);
 `;
 
 const Position = styled.div`
   color: #666;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 14px;
+  line-height: 22px;
+
+  &:before {
+    content: "//";
+    margin: 0 7px;
+    color: #bbb;
+    font-style: normal;
+  }
 `;
 
 const Nav = styled.div`
@@ -113,13 +122,13 @@ const StyledNavLink = styled(NavLink)`
   }
 `;
 
+// On the home page no link is active, so all are shown in the body grey.
 const NavLinkHome = styled(StyledNavLink)`
-  color: #333;
-  opacity: 1;
-
-  &:hover,
-  &:active {
-    color: #333;
+  &&,
+  &&:hover,
+  &&:active {
+    color: #666;
+    opacity: 1;
   }
 `;
 

@@ -1,5 +1,6 @@
 import React from "react";
 import styled from "styled-components";
+import Logo from "../common/Logo";
 import img0 from "../../images/home/3Dproj2-low-res.jpg";
 import img1 from "../../images/home/circleboy.jpg";
 import img2 from "../../images/home/circlewoman.jpg";
@@ -94,9 +95,10 @@ const Footer = styled.div`
   text-align: center;
 `;
 
-const TriggerContainer = styled.div`
+const Group = styled.div`
   left: 0;
-  margin: -40px auto 0;
+  /* Half the group's height, so it's centred on the screen. */
+  margin: -58px auto 0;
   position: fixed;
   right: 0;
   text-align: center;
@@ -106,30 +108,53 @@ const TriggerContainer = styled.div`
   user-select: none;
 `;
 
-const Trigger = styled.div<{ $isFlashing: boolean }>`
-  font-family: var(--font-display);
+// The logo, name and tagline: holding anywhere on them flashes the images.
+const PressArea = styled.div`
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+`;
+
+// The name hides while the images show, leaving the logo in front of them.
+// No fade: part-way through one, its opacity would lift it above the images'
+// backdrop for a moment, so it flashed through.
+const Name = styled.div<{ $isHidden: boolean }>`
+  font-family: var(--font-serif);
+  visibility: ${props => (props.$isHidden ? "hidden" : "visible")};
+  color: #333;
+  font-weight: 700;
+  font-size: 20px;
+  display: inline-block;
+  padding: 0 10px;
+  margin-bottom: 2px;
+`;
+
+// The logo, larger than in the header, centred above the name. While the
+// images flash it turns white and grows a little, in front of them.
+const LogoMark = styled.div<{ $isFlashing: boolean }>`
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+  position: relative;
   transition: all 0.06s ease-in;
   color: ${props => (props.$isFlashing ? "#fff" : "#333")};
-  font-weight: 900;
-  text-transform: uppercase;
-  font-size: 22px;
-  letter-spacing: 0.5px;
-  border-bottom: 8px solid ${props => (props.$isFlashing ? "#fff" : "#333")};
-  display: inline-block;
-  padding: 0 10px 5px;
-  margin-bottom: 15px;
-  position: relative;
   transform: scale3d(
     ${props => (props.$isFlashing ? "1.2, 1.2, 1" : "1, 1, 1")}
   );
+  /* The logo's width; its height follows. */
+  --logo-width: 80px;
+
+  svg {
+    width: var(--logo-width);
+    height: auto;
+  }
+  path {
+    fill: currentColor;
+  }
 `;
 
 const Subtitle = styled.div`
   font-family: var(--font-serif);
-
-  .is-flashing & {
-    opacity: 0;
-  }
 `;
 
 const Message = styled.div<{ $show: boolean }>`
@@ -184,7 +209,29 @@ class HomeMobile extends React.Component<
     images: shuffleArray(IMAGES)
   };
 
-  handleTouchStart = (evt: React.TouchEvent<HTMLDivElement>) => {
+  pressArea: HTMLDivElement | null = null;
+
+  // Listened for directly, not through React, whose touch listeners are
+  // passive: only an active one can cancel the touch's default, so holding
+  // doesn't also start the phone's long press, with its buzz and text
+  // selection.
+  componentDidMount() {
+    this.pressArea?.addEventListener("touchstart", this.handleTouchStart, {
+      passive: false
+    });
+    this.pressArea?.addEventListener("contextmenu", this.preventDefault);
+  }
+
+  componentWillUnmount() {
+    this.pressArea?.removeEventListener("touchstart", this.handleTouchStart);
+    this.pressArea?.removeEventListener("contextmenu", this.preventDefault);
+  }
+
+  preventDefault = (evt: Event) => {
+    evt.preventDefault();
+  };
+
+  handleTouchStart = (evt: TouchEvent) => {
     evt.preventDefault();
 
     this.setState({
@@ -221,33 +268,35 @@ class HomeMobile extends React.Component<
 
     return (
       <div>
-        <TriggerContainer>
-          <div>
-            <Images $isShowing={isShowing}>
-              {images.map((image, i) => (
-                <Image
-                  key={image}
-                  $show={isPressed && i === currentFrame}
-                  style={{ backgroundImage: `url('${image}')` }}
-                />
-              ))}
-            </Images>
-            <Message $show={showFirstFrame}>
-              Thank you.&nbsp;
-              <MessagePart $show={showSecondFrame}>Come again.</MessagePart>
-            </Message>
-            <Trigger
-              $isFlashing={isFlashing}
-              onTouchStart={this.handleTouchStart}
-              onTouchEnd={this.handleTouchEnd}
-            >
-              Thomas Cheng
-            </Trigger>
-          </div>
-          <Subtitle>
-            <em>Developer & Designer</em>
-          </Subtitle>
-        </TriggerContainer>
+        <Group>
+          <Images $isShowing={isShowing}>
+            {images.map((image, i) => (
+              <Image
+                key={image}
+                $show={isPressed && i === currentFrame}
+                style={{ backgroundImage: `url('${image}')` }}
+              />
+            ))}
+          </Images>
+          <Message $show={showFirstFrame}>
+            Thank you.&nbsp;
+            <MessagePart $show={showSecondFrame}>Come again.</MessagePart>
+          </Message>
+          <PressArea
+            ref={el => {
+              this.pressArea = el;
+            }}
+            onTouchEnd={this.handleTouchEnd}
+          >
+            <LogoMark $isFlashing={isFlashing}>
+              <Logo />
+            </LogoMark>
+            <Name $isHidden={isShowing}>Thomas Cheng</Name>
+            <Subtitle>
+              <em>Developer & Designer</em>
+            </Subtitle>
+          </PressArea>
+        </Group>
         <Footer>
           Contact:{" "}
           <a href="mailto:info@thomascheng.com">info@thomascheng.com</a>

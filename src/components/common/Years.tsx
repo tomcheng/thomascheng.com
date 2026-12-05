@@ -4,6 +4,7 @@ import styled from "styled-components";
 // so the title stands out.
 const Divided = styled.span`
   font-weight: 400;
+  font-size: 14px;
   color: #999;
 
   &:before {
