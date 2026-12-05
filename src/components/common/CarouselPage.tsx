@@ -1,6 +1,5 @@
 import { Component } from "react";
 import styled from "styled-components";
-import breakpoints from "../../utils/breakpoints";
 import withResponsiveness from "../../higher-order-components/withResponsiveness";
 import CarouselLayout from "./CarouselLayout";
 import LinkPiece from "./LinkPiece";
@@ -13,10 +12,6 @@ const MIN_PIECES_FOR_FOOTER = 3;
 // Space between pieces, more than PushBottom so each reads on its own.
 const PieceSpacing = styled.div`
   margin-bottom: 32px;
-
-  @media (max-width: ${breakpoints.xs.max}px) {
-    margin-bottom: 48px;
-  }
 `;
 
 type CarouselPageProps = {
