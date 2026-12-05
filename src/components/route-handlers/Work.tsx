@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import styled from "styled-components";
 import breakpoints from "../../utils/breakpoints";
 import BeforeAfter, { type BeforeAfterImage } from "../common/BeforeAfter";
+import CarouselLayout from "../common/CarouselLayout";
 import NudgeBottom from "../common/NudgeBottom";
 import PageFooter from "../common/PageFooter";
 import PushBottom from "../common/PushBottom";
@@ -22,11 +23,24 @@ import freshbooksDashboardBefore from "../../images/freshbooks/dashboard-before.
 import freshbooksDashboardAfter from "../../images/freshbooks/dashboard-after.png";
 import freshbooksReportsBefore from "../../images/freshbooks/reports-before.png";
 import freshbooksReportsAfter from "../../images/freshbooks/reports-after.png";
+import freshbooksStyleGuide1 from "../../images/freshbooks/styleguide-1.png";
+import freshbooksStyleGuide2 from "../../images/freshbooks/styleguide-2.png";
+import freshbooksStyleGuide3 from "../../images/freshbooks/styleguide-3.png";
+import freshbooksStyleGuide4 from "../../images/freshbooks/styleguide-4.png";
+import withResponsiveness from "../../higher-order-components/withResponsiveness";
 
 type Comparison = {
   title: string;
   before: BeforeAfterImage;
   after: BeforeAfterImage;
+};
+
+// A set of screenshots with no before, shown as a carousel.
+type Gallery = {
+  title: string;
+  images: string[];
+  width: number;
+  height: number;
 };
 
 type Project = {
@@ -38,6 +52,8 @@ type Project = {
   // The first mention of the company name in the description links to url.
   description: string;
   comparisons: Comparison[];
+  // Shown after the comparisons.
+  galleries?: Gallery[];
 };
 
 const PROJECTS: Project[] = [
@@ -114,6 +130,19 @@ const PROJECTS: Project[] = [
         before: { url: freshbooksReportsBefore, width: 1077, height: 344 },
         after: { url: freshbooksReportsAfter, width: 840, height: 710 }
       }
+    ],
+    galleries: [
+      {
+        title: "Style Guide",
+        images: [
+          freshbooksStyleGuide1,
+          freshbooksStyleGuide2,
+          freshbooksStyleGuide3,
+          freshbooksStyleGuide4
+        ],
+        width: 1080,
+        height: 660
+      }
     ]
   }
 ];
@@ -161,6 +190,8 @@ const Comparison = styled.div`
   }
 `;
 
+const ResponsiveCarousel = withResponsiveness(CarouselLayout);
+
 const Work = () => (
   <div>
     {PROJECTS.map((project, index) => (
@@ -183,6 +214,17 @@ const Work = () => (
                 title={comparison.title}
                 before={comparison.before}
                 after={comparison.after}
+              />
+            </Comparison>
+          ))}
+          {project.galleries?.map(gallery => (
+            <Comparison key={gallery.title}>
+              <ResponsiveCarousel
+                title={gallery.title}
+                images={gallery.images}
+                width={gallery.width}
+                height={gallery.height}
+                isActive={false}
               />
             </Comparison>
           ))}
