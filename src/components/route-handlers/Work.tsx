@@ -200,7 +200,7 @@ const Sets = styled(PushBottom)`
 // screenshots under it. A size up on phones, where a paragraph is easier to
 // read larger.
 const Description = styled.div`
-  margin-bottom: 16px;
+  margin-bottom: 8px;
 
   @media (max-width: ${breakpoints.xs.max}px) {
     font-size: 15px;
@@ -208,8 +208,13 @@ const Description = styled.div`
   }
 `;
 
-// Tighter than PushBottom: sets of one company read as a group.
+// Tighter than PushBottom: sets of one company read as a group. A thin rule
+// above each set parts it from the description or the set before it, lighter
+// than the divider between projects.
 const Comparison = styled.div`
+  border-top: 1px solid #ddd;
+  padding-top: 8px;
+
   & + & {
     margin-top: 20px;
   }
