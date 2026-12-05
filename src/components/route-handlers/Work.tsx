@@ -186,9 +186,15 @@ const ShortDivider = styled.div`
 `;
 
 // A little tighter than PushBottom, so the description reads with the
-// screenshots under it.
+// screenshots under it. A size up on phones, where a paragraph is easier to
+// read larger.
 const Description = styled.div`
   margin-bottom: 16px;
+
+  @media (max-width: ${breakpoints.xs.max}px) {
+    font-size: 15px;
+    line-height: 24px;
+  }
 `;
 
 // Tighter than PushBottom: sets of one company read as a group.
