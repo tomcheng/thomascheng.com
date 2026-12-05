@@ -1,6 +1,7 @@
 import { Component } from "react";
 import styled from "styled-components";
 import ImageHeader from "./ImageHeader";
+import PieceTitle from "./PieceTitle";
 import ScrollIntoView from "./ScrollIntoView";
 import TextLink from "./TextLink";
 import Years from "./Years";
@@ -60,10 +61,10 @@ class LinkPiece extends Component<LinkPieceProps, LinkPieceState> {
           }}
         >
           <ImageHeader>
-            <h4>
+            <PieceTitle>
               {title}
               {startYear !== undefined && <Years start={startYear} />}
-            </h4>
+            </PieceTitle>
             <span>
               <TextLink href={url} target="_blank" rel="noopener noreferrer">
                 {displayUrl(url)}

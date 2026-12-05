@@ -90,8 +90,8 @@ h2 {
   font-size: 18px;
   line-height: 24px;
 }
-/* Titles of pieces and work projects, a touch larger than the text around
-   them. */
+/* Plain headings elsewhere, such as on the contact page. Piece and project
+   titles have their own components, PieceTitle and ProjectTitle. */
 h3,
 h4 {
   font-size: 15px;

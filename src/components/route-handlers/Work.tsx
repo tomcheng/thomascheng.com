@@ -3,7 +3,9 @@ import styled from "styled-components";
 import breakpoints from "../../utils/breakpoints";
 import BeforeAfter, { type BeforeAfterImage } from "../common/BeforeAfter";
 import CarouselLayout from "../common/CarouselLayout";
+import { MOBILE_GUTTER } from "../common/Container";
 import PageFooter from "../common/PageFooter";
+import ProjectTitle from "../common/ProjectTitle";
 import PushBottom from "../common/PushBottom";
 import TextLink from "../common/TextLink";
 import Years from "../common/Years";
@@ -175,13 +177,22 @@ const TitleRow = styled.div`
   }
 `;
 
-const ShortDivider = styled.div`
+// Between projects: a short centred rule on desktop; on phones one across the
+// screen, as far from each project as the first is from the header.
+const Divider = styled.div`
   margin: 40px 25% 36px;
   border-bottom: 2px solid #ddd;
 
-  @media (min-width: 992px) {
-    margin-top: 56px;
-    margin-bottom: 48px;
+  @media (max-width: ${breakpoints.xs.max}px) {
+    margin: 24px -${MOBILE_GUTTER}px;
+  }
+`;
+
+// A project's sets, with a little more room below them on phones than above
+// the next project's title.
+const Sets = styled(PushBottom)`
+  @media (max-width: ${breakpoints.xs.max}px) {
+    margin-bottom: 32px;
   }
 `;
 
@@ -216,18 +227,18 @@ const Work = () => (
   <div>
     {PROJECTS.map((project, index) => (
       <Fragment key={project.name}>
-        {index > 0 && <ShortDivider />}
+        {index > 0 && <Divider />}
         <TitleRow>
-          <h3>
+          <ProjectTitle>
             {project.name}
             <Years
               start={project.startYear}
               end={project.endYear ?? "Present"}
             />
-          </h3>
+          </ProjectTitle>
         </TitleRow>
         <Description>{linkCompanyName(project)}</Description>
-        <PushBottom>
+        <Sets>
           {project.comparisons.map(comparison => (
             <Comparison key={comparison.title}>
               <BeforeAfter
@@ -249,7 +260,7 @@ const Work = () => (
               />
             </Comparison>
           ))}
-        </PushBottom>
+        </Sets>
       </Fragment>
     ))}
     <PageFooter />

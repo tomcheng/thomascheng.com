@@ -2,6 +2,7 @@ import React from "react";
 import styled from "styled-components";
 import Caption from "./Caption";
 import ImageHeader from "./ImageHeader";
+import PieceTitle from "./PieceTitle";
 import ImageLabel from "./ImageLabel";
 import NudgeBottom from "./NudgeBottom";
 import ScrollIntoView from "./ScrollIntoView";
@@ -78,10 +79,10 @@ class CarouselLayout extends React.Component<
     const heading = isTitleLabel ? (
       <ImageLabel>{title}</ImageLabel>
     ) : (
-      <h4>
+      <PieceTitle>
         {title}
         {startYear !== undefined && <Years start={startYear} end={endYear} />}
-      </h4>
+      </PieceTitle>
     );
 
     return (
