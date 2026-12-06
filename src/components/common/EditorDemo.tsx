@@ -611,8 +611,10 @@ const Cursor = styled.svg`
   will-change: transform;
 `;
 
-// How far through the demo, along the bottom of the frame. Shown only while a
-// mouse is over a demo that has started; clicking it jumps there.
+// How far through the demo, along the bottom of the frame; drag along it to
+// scrub. With a mouse it shows while the pointer is over a demo that has
+// started; on touch screens, while it plays, with a larger target and a
+// handle.
 const Progress = styled.div`
   position: absolute;
   left: 0;
@@ -624,9 +626,19 @@ const Progress = styled.div`
   opacity: 0;
   transition: opacity 0.2s;
   cursor: pointer;
+  touch-action: none;
 
   @media (hover: hover) {
-    ${Stage}:hover & {
+    ${Stage}:hover &,
+    &[data-scrubbing] {
+      opacity: 1;
+    }
+  }
+
+  @media (hover: none) {
+    height: 32px;
+
+    &[data-playing] {
       opacity: 1;
     }
   }
@@ -637,14 +649,49 @@ const ProgressTrack = styled.div`
   width: 100%;
   height: 4px;
   background-color: rgba(0, 0, 0, 0.15);
+
+  @media (hover: none) {
+    height: 5px;
+  }
 `;
 
 const ProgressFill = styled.div`
   position: absolute;
   inset: 0;
-  background-color: #ff6719;
+  background-color: #333;
   transform-origin: 0 0;
   will-change: transform;
+`;
+
+// The handle, on touch screens. It's drawn over the before/after rather than
+// in the frame, which would cut off its lower half; draw() centres it on the
+// track.
+const ProgressThumb = styled.div`
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  pointer-events: none;
+  border-radius: 50%;
+  background-color: #333;
+  /* A white rim, like the cursor's, so it shows on the dark frames. */
+  box-shadow:
+    0 0 0 2px #fff,
+    0 1px 4px rgba(0, 0, 0, 0.3);
+  transition:
+    opacity 0.2s,
+    transform 0.15s;
+
+  @media (hover: none) {
+    display: block;
+  }
+
+  &[data-scrubbing] {
+    transform: scale(1.3);
+  }
 `;
 
 const PlayButton = styled.button.attrs({ type: "button" })`
@@ -702,6 +749,9 @@ type EditorDemoProps = {
 
 type EditorDemoState = { width: number; isPlaying: boolean };
 
+// Pauses when less than this much of the demo is in view.
+const SCROLLED_AWAY = 0.3;
+
 class EditorDemo extends React.Component<EditorDemoProps, EditorDemoState> {
   state: EditorDemoState = { width: 0, isPlaying: false };
 
@@ -710,16 +760,18 @@ class EditorDemo extends React.Component<EditorDemoProps, EditorDemoState> {
   cursor: SVGSVGElement | null = null;
   progress: HTMLDivElement | null = null;
   progressFill: HTMLDivElement | null = null;
+  progressThumb: HTMLDivElement | null = null;
   images: HTMLImageElement[] = [];
 
-  // Time into the demo, in ms; advances only while playing and on screen.
+  // Time into the demo, in ms; advances only while playing.
   time = 0;
   // Whether it's playing, for drawing: state.isPlaying only changes on the
   // next render, and drawing the frame between as playing from the start
   // flashes the first screenshot.
   isPlaying = false;
+  // While the progress bar is being dragged, time follows the finger.
+  isScrubbing = false;
   lastTick = 0;
-  isVisible = false;
   request = 0;
   resizeObserver: ResizeObserver | null = null;
   intersectionObserver: IntersectionObserver | null = null;
@@ -728,11 +780,14 @@ class EditorDemo extends React.Component<EditorDemoProps, EditorDemoState> {
     // Only the finished design (the after image) loads with the page; the
     // screenshots load when someone goes to play it (see loadImages).
     this.resizeObserver = new ResizeObserver(this.resize);
+    // Scrolled mostly out of view, it pauses, and waits with the play button
+    // to be resumed.
     this.intersectionObserver = new IntersectionObserver(
       ([entry]) => {
-        this.isVisible = entry.isIntersecting;
+        if (entry.intersectionRatio < SCROLLED_AWAY && this.isPlaying)
+          this.pause();
       },
-      { rootMargin: "400px 0px" }
+      { threshold: SCROLLED_AWAY }
     );
     if (this.stage) {
       this.resizeObserver.observe(this.stage);
@@ -789,7 +844,7 @@ class EditorDemo extends React.Component<EditorDemoProps, EditorDemoState> {
     this.lastTick = now;
     if (
       this.isPlaying &&
-      this.isVisible &&
+      !this.isScrubbing &&
       this.isReadyAt(this.time + elapsed)
     ) {
       this.time += elapsed;
@@ -824,8 +879,23 @@ class EditorDemo extends React.Component<EditorDemoProps, EditorDemoState> {
     }
     if (this.progress)
       this.progress.style.visibility = hasStarted ? "visible" : "hidden";
+    const ratio = t / TIMELINE.duration;
     if (this.progressFill)
-      this.progressFill.style.transform = `scaleX(${t / TIMELINE.duration})`;
+      this.progressFill.style.transform = `scaleX(${ratio})`;
+    const thumb = this.progressThumb;
+    if (thumb) {
+      thumb.style.visibility = hasStarted ? "visible" : "hidden";
+      // Centred on the track as measured (not the fill, which is scaled):
+      // the before/after rounds its height up to a whole pixel, so its bottom
+      // can sit just below the track's.
+      const track = this.progressFill?.parentElement;
+      if (hasStarted && track && thumb.offsetParent) {
+        const box = track.getBoundingClientRect();
+        const parent = thumb.offsetParent.getBoundingClientRect();
+        thumb.style.left = `${box.left + box.width * ratio - parent.left}px`;
+        thumb.style.top = `${box.top + box.height / 2 - parent.top}px`;
+      }
+    }
   }
 
   drawFrame(ctx: CanvasRenderingContext2D, t: number, hasStarted: boolean) {
@@ -874,11 +944,39 @@ class EditorDemo extends React.Component<EditorDemoProps, EditorDemoState> {
     }
   }
 
-  seek = (event: React.MouseEvent<HTMLDivElement>) => {
+  seekTo(clientX: number) {
+    if (!this.progress) return;
+    const { left, width } = this.progress.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (clientX - left) / width));
+    // Stops just short of the end, which would reset to the start.
+    this.time = Math.min(ratio * TIMELINE.duration, TIMELINE.duration - 1);
+  }
+
+  startScrub = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!event.isPrimary || event.button > 0) return;
     event.stopPropagation();
-    const { left, width } = event.currentTarget.getBoundingClientRect();
-    const ratio = Math.min(1, Math.max(0, (event.clientX - left) / width));
-    this.time = ratio * TIMELINE.duration;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    event.currentTarget.setAttribute("data-scrubbing", "");
+    this.progressThumb?.setAttribute("data-scrubbing", "");
+    this.isScrubbing = true;
+    this.loadImages();
+    this.seekTo(event.clientX);
+  };
+
+  scrub = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (this.isScrubbing) this.seekTo(event.clientX);
+  };
+
+  endScrub = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!this.isScrubbing) return;
+    this.isScrubbing = false;
+    event.currentTarget.removeAttribute("data-scrubbing");
+    this.progressThumb?.removeAttribute("data-scrubbing");
+  };
+
+  // Keeps the before/after's own tap and swipe handling off the bar.
+  stopPropagation = (event: React.SyntheticEvent) => {
+    event.stopPropagation();
   };
 
   setPlaying(isPlaying: boolean) {
@@ -898,28 +996,36 @@ class EditorDemo extends React.Component<EditorDemoProps, EditorDemoState> {
   renderOverlay = (ratio: number) => {
     const isShown = !this.state.isPlaying && ratio > 0.99;
     return (
-      <PlayButton
-        aria-label={this.time > 0 ? "Resume the demo" : "Play the demo"}
-        onClick={this.play}
-        onPointerEnter={this.loadImages}
-        onPointerDown={this.loadImages}
-        onFocus={this.loadImages}
-        tabIndex={isShown ? 0 : -1}
-        style={{
-          opacity: isShown ? 1 : 0,
-          pointerEvents: isShown ? "auto" : "none"
-        }}
-      >
-        <svg width="32" height="35" viewBox="0 0 24 26" aria-hidden>
-          <path
-            d="M6 4.5 L20 13 L6 21.5 Z"
-            fill="#fff"
-            stroke="#fff"
-            strokeWidth="3"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </PlayButton>
+      <>
+        <PlayButton
+          aria-label={this.time > 0 ? "Resume the demo" : "Play the demo"}
+          onClick={this.play}
+          onPointerEnter={this.loadImages}
+          onPointerDown={this.loadImages}
+          onFocus={this.loadImages}
+          tabIndex={isShown ? 0 : -1}
+          style={{
+            opacity: isShown ? 1 : 0,
+            pointerEvents: isShown ? "auto" : "none"
+          }}
+        >
+          <svg width="32" height="35" viewBox="0 0 24 26" aria-hidden>
+            <path
+              d="M6 4.5 L20 13 L6 21.5 Z"
+              fill="#fff"
+              stroke="#fff"
+              strokeWidth="3"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </PlayButton>
+        <ProgressThumb
+          ref={el => {
+            this.progressThumb = el;
+          }}
+          style={{ opacity: this.state.isPlaying && ratio > 0.99 ? 1 : 0 }}
+        />
+      </>
     );
   };
 
@@ -974,7 +1080,15 @@ class EditorDemo extends React.Component<EditorDemoProps, EditorDemoState> {
           ref={el => {
             this.progress = el;
           }}
-          onClick={this.seek}
+          data-playing={isPlaying || undefined}
+          onPointerDown={this.startScrub}
+          onPointerMove={this.scrub}
+          onPointerUp={this.endScrub}
+          onPointerCancel={this.endScrub}
+          onTouchStart={this.stopPropagation}
+          onTouchMove={this.stopPropagation}
+          onTouchEnd={this.stopPropagation}
+          onClick={this.stopPropagation}
         >
           <ProgressTrack>
             <ProgressFill
