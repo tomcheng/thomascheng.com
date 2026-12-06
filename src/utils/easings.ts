@@ -1,6 +1,6 @@
 type Point = [number, number];
 
-const bezToEasing =
+export const bezToEasing =
   (bezArray: [number, number, number, number]) => (x: number) => {
     const polyBez = (p1: Point, p2: Point) => {
       const A: number[] = [0, 0];

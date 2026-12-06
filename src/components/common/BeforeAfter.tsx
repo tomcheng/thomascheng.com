@@ -1,4 +1,4 @@
-import React from "react";
+import React, { type ReactNode } from "react";
 import styled from "styled-components";
 import Animations from "../../utils/animations";
 import { cubicInOut } from "../../utils/easings";
@@ -41,8 +41,19 @@ export type BeforeAfterImage = {
 
 type BeforeAfterProps = {
   before: BeforeAfterImage;
+  // Sizes the frame; shown unless afterContent is given.
   after: BeforeAfterImage;
   title: string;
+  // Shown in place of the after image, at the frame's width.
+  afterContent?: ReactNode;
+  // While locked, a tap calls onLockedTap instead of switching.
+  isLocked?: boolean;
+  onLockedTap?: () => void;
+  // Called when the before / after words are clicked or a swipe starts.
+  onSwitch?: () => void;
+  // Drawn over the frame, outside the touch handling, given how far the after
+  // image is revealed.
+  renderOverlay?: (ratio: number) => ReactNode;
 };
 
 type BeforeAfterState = {
@@ -54,6 +65,16 @@ type BeforeAfterState = {
   isDraggingHorizontally: boolean;
   ratioAtDragStart: number;
 };
+
+const FrameWrapper = styled.div`
+  position: relative;
+`;
+
+const Overlay = styled.div`
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+`;
 
 // Rounded like the images on the other pages, without a border.
 const Frame = styled.div<{ $height: number }>`
@@ -179,7 +200,16 @@ class BeforeAfter extends React.Component<BeforeAfterProps, BeforeAfterState> {
     });
   };
 
+  switchTo = (end: number) => {
+    this.props.onSwitch?.();
+    this.animateTo(end);
+  };
+
   handleTap = () => {
+    if (this.props.isLocked) {
+      this.props.onLockedTap?.();
+      return;
+    }
     this.animateTo(this.state.ratio < 0.5 ? 1 : 0);
   };
 
@@ -193,10 +223,13 @@ class BeforeAfter extends React.Component<BeforeAfterProps, BeforeAfterState> {
       if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < AXIS_LOCK_DISTANCE)
         return;
       Animations.stop(this.animationName);
+      const isDraggingHorizontally =
+        direction === "left" || direction === "right";
+      if (isDraggingHorizontally) this.props.onSwitch?.();
       this.setState({
         isDragging: true,
         ratioAtDragStart: this.state.ratio,
-        isDraggingHorizontally: direction === "left" || direction === "right"
+        isDraggingHorizontally
       });
     } else if (this.state.isDraggingHorizontally) {
       preventDefault();
@@ -228,7 +261,7 @@ class BeforeAfter extends React.Component<BeforeAfterProps, BeforeAfterState> {
   };
 
   render() {
-    const { before, after, title } = this.props;
+    const { before, after, title, afterContent, renderOverlay } = this.props;
     const { width, ratio } = this.state;
     const height = Math.ceil(
       Math.max(fittedHeight(before, width), fittedHeight(after, width))
@@ -241,42 +274,47 @@ class BeforeAfter extends React.Component<BeforeAfterProps, BeforeAfterState> {
         <ImageHeader>
           <ImageLabel>{title}</ImageLabel>
           <Switch>
-            <SwitchOption $on={1 - ratio} onClick={() => this.animateTo(0)}>
+            <SwitchOption $on={1 - ratio} onClick={() => this.switchTo(0)}>
               before
             </SwitchOption>
             {" / "}
-            <SwitchOption $on={ratio} onClick={() => this.animateTo(1)}>
+            <SwitchOption $on={ratio} onClick={() => this.switchTo(1)}>
               after
             </SwitchOption>
           </Switch>
         </ImageHeader>
-        <TouchHandler
-          onDrag={this.handleDrag}
-          onDragRelease={this.handleDragRelease}
-          onTap={this.handleTap}
-        >
-          <Frame
-            ref={el => {
-              this.frame = el;
-            }}
-            $height={height}
+        <FrameWrapper>
+          <TouchHandler
+            onDrag={this.handleDrag}
+            onDragRelease={this.handleDragRelease}
+            onTap={this.handleTap}
           >
-            <Image
-              alt={`${title}, before`}
-              src={before.url}
-              $maxWidth={before.width}
-            />
-            <AfterOuter $width={width} $ratio={ratio}>
-              <AfterInner $width={width}>
-                <Image
-                  alt={`${title}, after`}
-                  src={after.url}
-                  $maxWidth={after.width}
-                />
-              </AfterInner>
-            </AfterOuter>
-          </Frame>
-        </TouchHandler>
+            <Frame
+              ref={el => {
+                this.frame = el;
+              }}
+              $height={height}
+            >
+              <Image
+                alt={`${title}, before`}
+                src={before.url}
+                $maxWidth={before.width}
+              />
+              <AfterOuter $width={width} $ratio={ratio}>
+                <AfterInner $width={width}>
+                  {afterContent ?? (
+                    <Image
+                      alt={`${title}, after`}
+                      src={after.url}
+                      $maxWidth={after.width}
+                    />
+                  )}
+                </AfterInner>
+              </AfterOuter>
+            </Frame>
+          </TouchHandler>
+          {renderOverlay && <Overlay>{renderOverlay(ratio)}</Overlay>}
+        </FrameWrapper>
       </div>
     );
   }

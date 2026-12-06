@@ -2,15 +2,16 @@ import { Fragment } from "react";
 import styled from "styled-components";
 import breakpoints from "../../utils/breakpoints";
 import BeforeAfter, { type BeforeAfterImage } from "../common/BeforeAfter";
+import EditorDemo from "../common/EditorDemo";
 import CarouselLayout from "../common/CarouselLayout";
 import { MOBILE_GUTTER } from "../common/Container";
+import substackEditorBefore from "../../images/substack/website-editor-before.png";
+import substackEditorDemoEnd from "../../images/substack/editor-demo/21-large-twocol.webp";
 import PageFooter from "../common/PageFooter";
 import ProjectTitle from "../common/ProjectTitle";
 import PushBottom from "../common/PushBottom";
 import TextLink from "../common/TextLink";
 import Years from "../common/Years";
-import substackEditorBefore from "../../images/substack/website-editor-before.png";
-import substackEditorAfter from "../../images/substack/website-editor-after.png";
 import loopioWorkspaceBefore from "../../images/loopio/workspace-before.png";
 import loopioWorkspaceAfter from "../../images/loopio/workspace-after.png";
 import qcloudFormsBefore from "../../images/qcloud/forms-before.png";
@@ -35,6 +36,8 @@ type Comparison = {
   title: string;
   before: BeforeAfterImage;
   after: BeforeAfterImage;
+  // The after side plays the editor walkthrough, which ends on `after`.
+  isEditorDemo?: boolean;
 };
 
 // A set of screenshots with no before, shown as a carousel.
@@ -70,7 +73,8 @@ const PROJECTS: Project[] = [
       {
         title: "Website Editor",
         before: { url: substackEditorBefore, width: 1024, height: 768 },
-        after: { url: substackEditorAfter, width: 1024, height: 768 }
+        after: { url: substackEditorDemoEnd, width: 1024, height: 768 },
+        isEditorDemo: true
       }
     ]
   },
@@ -246,11 +250,19 @@ const Work = () => (
         <Sets>
           {project.comparisons.map(comparison => (
             <Comparison key={comparison.title}>
-              <BeforeAfter
-                title={comparison.title}
-                before={comparison.before}
-                after={comparison.after}
-              />
+              {comparison.isEditorDemo ? (
+                <EditorDemo
+                  title={comparison.title}
+                  before={comparison.before}
+                  after={comparison.after}
+                />
+              ) : (
+                <BeforeAfter
+                  title={comparison.title}
+                  before={comparison.before}
+                  after={comparison.after}
+                />
+              )}
             </Comparison>
           ))}
           {project.galleries?.map(gallery => (
