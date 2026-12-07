@@ -293,7 +293,7 @@ class HomeMobile extends React.Component<
             </LogoMark>
             <Name $isHidden={isShowing}>Thomas Cheng</Name>
             <Subtitle>
-              <em>Developer & Designer</em>
+              <em>Developer & UX Designer</em>
             </Subtitle>
           </PressArea>
         </Group>

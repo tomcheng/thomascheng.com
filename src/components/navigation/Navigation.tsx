@@ -190,7 +190,7 @@ const Navigation = () => {
         </MobileLink>
         <DesktopLink to="/">
           <Name>Thomas Cheng</Name>
-          <Position>Developer &amp; Designer</Position>
+          <Position>Developer &amp; UX Designer</Position>
         </DesktopLink>
         <Nav>
           {LINKS.map(link => (
