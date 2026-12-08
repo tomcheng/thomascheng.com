@@ -53,8 +53,6 @@ class CarouselPage extends Component<CarouselPageProps, CarouselPageState> {
                 >
                   <CarouselLayout
                     title={piece.title}
-                    startYear={piece.startYear}
-                    endYear={piece.endYear}
                     description={piece.description}
                     images={piece.images}
                     width={piece.width}
@@ -69,7 +67,6 @@ class CarouselPage extends Component<CarouselPageProps, CarouselPageState> {
                 <PieceSpacing key={piece.title}>
                   <LinkPiece
                     title={piece.title}
-                    startYear={piece.startYear}
                     image={piece.image}
                     url={piece.url}
                     urlNote={piece.urlNote}

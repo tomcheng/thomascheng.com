@@ -1,11 +1,10 @@
 import type { ReactNode } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Navigation from "./navigation/Navigation";
 import Home from "./route-handlers/Home";
 import AcademicWork from "./route-handlers/AcademicWork";
 import Work from "./route-handlers/Work";
-import Games from "./route-handlers/Games";
-import Apps from "./route-handlers/Apps";
+import SideProjects from "./route-handlers/SideProjects";
 import Contact from "./route-handlers/Contact";
 import NotFound from "./NotFound/NotFoundComponent";
 import Container from "./common/Container";
@@ -15,8 +14,9 @@ import { ROUTES, type RoutePath } from "../routes";
 // element here is a compile error, not a silent gap.
 const routeElements: Record<RoutePath, ReactNode> = {
   "/": <Home />,
-  "/games": <Games />,
-  "/apps": <Apps />,
+  "/side-projects": <SideProjects />,
+  "/games": <Navigate to="/side-projects" replace />,
+  "/apps": <Navigate to="/side-projects" replace />,
   "/design": <AcademicWork />,
   "/work": <Work />,
   "/contact": <Contact />

@@ -4,7 +4,6 @@ import ImageHeader from "./ImageHeader";
 import PieceTitle from "./PieceTitle";
 import ScrollIntoView from "./ScrollIntoView";
 import TextLink from "./TextLink";
-import Years from "./Years";
 
 const displayUrl = (url: string) => url.replace(/^https?:\/\//, "");
 
@@ -18,7 +17,6 @@ type LinkPieceProps = {
   image: string;
   isActive: boolean;
   title: string;
-  startYear?: number;
   url: string;
   urlNote?: string;
   width: number;
@@ -48,8 +46,7 @@ class LinkPiece extends Component<LinkPieceProps, LinkPieceState> {
   };
 
   render() {
-    const { title, startYear, width, height, image, url, urlNote, isActive } =
-      this.props;
+    const { title, width, height, image, url, urlNote, isActive } = this.props;
     const { containerWidth } = this.state;
     const imageWidth = containerWidth;
     const imageHeight = Math.round((height / width) * containerWidth);
@@ -61,10 +58,7 @@ class LinkPiece extends Component<LinkPieceProps, LinkPieceState> {
           }}
         >
           <ImageHeader>
-            <PieceTitle>
-              {title}
-              {startYear !== undefined && <Years start={startYear} />}
-            </PieceTitle>
+            <PieceTitle>{title}</PieceTitle>
             <span>
               <TextLink href={url} target="_blank" rel="noopener noreferrer">
                 {displayUrl(url)}

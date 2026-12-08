@@ -7,7 +7,6 @@ import ImageLabel from "./ImageLabel";
 import NudgeBottom from "./NudgeBottom";
 import ScrollIntoView from "./ScrollIntoView";
 import Carousel from "./Carousel";
-import Years from "./Years";
 
 // The title, description and counter stacked, for a carousel with a
 // description.
@@ -15,7 +14,7 @@ const StackedHeader = styled(ImageHeader)`
   display: block;
 `;
 
-// In the grey of the years beside a title. Clicking it goes to the next image.
+// In a light grey, quieter than the title. Clicking it goes to the next image.
 const Counter = styled(Caption)`
   color: #999;
   cursor: pointer;
@@ -33,8 +32,6 @@ type CarouselLayoutProps = {
   title?: string;
   // Shows the title as a quiet label, for a carousel within a larger piece.
   isTitleLabel?: boolean;
-  startYear?: number;
-  endYear?: number;
 };
 
 type CarouselLayoutState = {
@@ -66,23 +63,12 @@ class CarouselLayout extends React.Component<
   };
 
   render() {
-    const {
-      description,
-      title,
-      isTitleLabel,
-      startYear,
-      endYear,
-      isActive,
-      ...other
-    } = this.props;
+    const { description, title, isTitleLabel, isActive, ...other } = this.props;
     const counter = this.renderCounter();
     const heading = isTitleLabel ? (
       <ImageLabel>{title}</ImageLabel>
     ) : (
-      <PieceTitle>
-        {title}
-        {startYear !== undefined && <Years start={startYear} end={endYear} />}
-      </PieceTitle>
+      <PieceTitle>{title}</PieceTitle>
     );
 
     return (

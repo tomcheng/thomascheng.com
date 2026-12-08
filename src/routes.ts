@@ -15,6 +15,8 @@
 export const ROUTES = [
   "/",
   "/work",
+  "/side-projects",
+  // Old pages, now redirecting to /side-projects so existing links work.
   "/games",
   "/apps",
   "/design",

@@ -20,22 +20,14 @@ import img17 from "../../images/photocopied-faces/pcface4.jpg";
 import img18 from "../../images/photocopied-faces/pcface2.jpg";
 import img19 from "../../images/photocopied-faces/pcface3.jpg";
 import img20 from "../../images/photocopied-faces/pcface7.jpg";
-import img21 from "../../images/processing-faces/diagonal-stripe-man.jpg";
-import img22 from "../../images/processing-faces/squareman.png";
-import img23 from "../../images/processing-faces/discowoman.jpg";
-import img24 from "../../images/processing-faces/circlewoman.jpg";
-import img25 from "../../images/processing-faces/stripeman.jpg";
-import img26 from "../../images/processing-faces/radiating.jpg";
 import img27 from "../../images/academic-work/pez-1.jpg";
 
 const AcademicWork = () => (
   <CarouselPage
     pieces={[
-      // Newest year first; within a year, in the order they were listed before.
       {
         type: "carousel",
         title: "Typography Booklet",
-        startYear: 2009,
         width: 704,
         height: 468,
         images: [img0, img1, img2, img3]
@@ -43,7 +35,6 @@ const AcademicWork = () => (
       {
         type: "carousel",
         title: "Futura Type Specimen",
-        startYear: 2009,
         width: 704,
         height: 468,
         images: [img4, img5, img6, img7]
@@ -51,7 +42,6 @@ const AcademicWork = () => (
       {
         type: "carousel",
         title: "Influential Typographers Book Design",
-        startYear: 2009,
         width: 704,
         height: 468,
         images: [img9, img10]
@@ -59,23 +49,13 @@ const AcademicWork = () => (
       {
         type: "carousel",
         title: "Albrecht Durer Brochure",
-        startYear: 2009,
         width: 704,
         height: 468,
         images: [img14, img15]
       },
       {
         type: "carousel",
-        title: "Fun with Processing",
-        startYear: 2009,
-        width: 704,
-        height: 468,
-        images: [img21, img22, img23, img24, img25, img26]
-      },
-      {
-        type: "carousel",
         title: "Meat Typography",
-        startYear: 2008,
         width: 704,
         height: 468,
         images: [img8]
@@ -83,7 +63,6 @@ const AcademicWork = () => (
       {
         type: "carousel",
         title: "Fast Food Typography",
-        startYear: 2008,
         width: 704,
         height: 468,
         images: [img11]
@@ -91,7 +70,6 @@ const AcademicWork = () => (
       {
         type: "carousel",
         title: "Food Economy Magazine Layout",
-        startYear: 2008,
         width: 704,
         height: 426,
         images: [img12, img13]
@@ -99,7 +77,6 @@ const AcademicWork = () => (
       {
         type: "carousel",
         title: "Robot Games Flyer",
-        startYear: 2008,
         width: 704,
         height: 563,
         images: [img16]
@@ -107,7 +84,6 @@ const AcademicWork = () => (
       {
         type: "carousel",
         title: "Wall o' Pez",
-        startYear: 2008,
         width: 704,
         height: 468,
         images: [img27]
@@ -115,7 +91,6 @@ const AcademicWork = () => (
       {
         type: "carousel",
         title: "Photocopied Faces",
-        startYear: 2007,
         width: 704,
         height: 468,
         images: [img17, img18, img19, img20]

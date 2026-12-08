@@ -8,9 +8,8 @@ type Link = { title: string; path: string; hiddenOnMobile?: boolean };
 
 const LINKS: Link[] = [
   { title: "Work", path: "/work" },
-  { title: "Games", path: "/games" },
-  { title: "Apps", path: "/apps" },
-  { title: "Design", path: "/design" },
+  { title: "Side Projects", path: "/side-projects" },
+  // The design page is still served at /design but left out of the nav.
   { title: "Contact", path: "/contact", hiddenOnMobile: true }
 ];
 
@@ -190,7 +189,7 @@ const Navigation = () => {
         </MobileLink>
         <DesktopLink to="/">
           <Name>Thomas Cheng</Name>
-          <Position>Developer &amp; UX Designer</Position>
+          <Position>Design Engineer</Position>
         </DesktopLink>
         <Nav>
           {LINKS.map(link => (
